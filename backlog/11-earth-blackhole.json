@@ -1,0 +1,59 @@
+{
+ "id": "11-earth-blackhole",
+ "title": "Agar Zameen Black Hole ban jaye to? 🕳️🌍",
+ "caption": [
+  "زمین کو بلیک ہول بنانے کے لیے اسے ایک سکے جتنا چھوٹا کرنا پڑے گا!",
+  "بلیک ہول کے بارے میں اور ویڈیو چاہیے؟ کمنٹ کریں 👇"
+ ],
+ "hashtags": "#blackhole #space #kyahogaagar #urdufacts #science",
+ "key": [
+  "بلیک",
+  "ہول",
+  "زمین",
+  "سکے",
+  "دبانا",
+  "روشنی",
+  "چاند",
+  "چکر"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Schwarzschild_radius",
+  "https://en.wikipedia.org/wiki/Black_hole"
+ ],
+ "scenes": [
+  {
+   "text": "کیا ہوگا اگر ہماری زمین بلیک ہول بن جائے؟",
+   "type": "space",
+   "main": "black_hole",
+   "action": "spin"
+  },
+  {
+   "text": "اس کے لیے پوری زمین کو، دبا کر چھوٹا کرنا پڑے گا۔",
+   "type": "space",
+   "main": "earth",
+   "action": "shrink"
+  },
+  {
+   "text": "کتنا چھوٹا؟ بس ایک سکے جتنا! صرف اٹھارہ ملی میٹر چوڑا۔",
+   "type": "hero",
+   "obj": "gold_coin",
+   "env": "day",
+   "motion": "drop",
+   "label": "18 mm"
+  },
+  {
+   "text": "اس کے قریب سے، روشنی بھی بچ کر نہیں نکل سکے گی!",
+   "type": "space",
+   "main": "black_hole",
+   "second": "asteroid",
+   "action": "approach"
+  },
+  {
+   "text": "مگر حیرت کی بات یہ ہے، کہ چاند پھر بھی ویسے ہی چکر لگاتا رہے گا! کیونکہ وزن تو اتنا ہی رہے گا۔",
+   "type": "space",
+   "main": "black_hole",
+   "second": "moon",
+   "action": "orbit"
+  }
+ ]
+}

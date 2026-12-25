@@ -1,0 +1,74 @@
+{
+ "id": "15-all-gold",
+ "title": "Duniya ka saara sona kitna hai? 🪙😱",
+ "caption": [
+  "انسان نے آج تک جتنا سونا نکالا ہے، وہ صرف ایک عمارت جتنا ہے!",
+  "اگر یہ سارا سونا آپ کا ہو تو کیا کریں گے؟ 👇"
+ ],
+ "hashtags": "#gold #sona #urdufacts #facts #science",
+ "key": [
+  "سونا",
+  "بائیس",
+  "میٹر",
+  "عمارت",
+  "زمین",
+  "مرکز",
+  "ستاروں"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Gold",
+  "https://www.gold.org/goldhub/data/how-much-gold"
+ ],
+ "scenes": [
+  {
+   "text": "دنیا کا سارا سونا جمع کر لیں، تو کتنا بڑا ڈھیر بنے گا؟",
+   "type": "hero",
+   "obj": "gold_coin",
+   "env": "day",
+   "motion": "drop",
+   "count": 9
+  },
+  {
+   "text": "انسان نے آج تک، تقریباً دو لاکھ ٹن سونا نکالا ہے۔",
+   "type": "stack",
+   "obj": "gold_coin",
+   "count": 25
+  },
+  {
+   "text": "لیکن سونا اتنا بھاری ہوتا ہے، کہ یہ سب صرف بائیس میٹر کے ایک ڈبے میں آ جائے گا!",
+   "type": "compare",
+   "items": [
+    {
+     "obj": "person",
+     "label": "1.7 m"
+    },
+    {
+     "obj": "house",
+     "label": "7 m"
+    },
+    {
+     "obj": "gold_coin",
+     "size_m": 22,
+     "label": "22 m"
+    }
+   ]
+  },
+  {
+   "text": "زمین کا زیادہ تر سونا، اس کے مرکز میں چھپا ہوا ہے، جہاں کوئی نہیں پہنچ سکتا!",
+   "type": "core",
+   "obj": "gold_coin",
+   "counter": {
+    "from": 0,
+    "to": 6371,
+    "unit": "km"
+   }
+  },
+  {
+   "text": "اور یہ سونا زمین پر نہیں بنا، بلکہ ستاروں کے ٹکرانے جیسے دھماکوں میں بنا تھا!",
+   "type": "space",
+   "main": "earth",
+   "second": "asteroid",
+   "action": "collide"
+  }
+ ]
+}

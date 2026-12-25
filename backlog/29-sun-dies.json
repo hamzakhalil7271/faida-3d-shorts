@@ -1,0 +1,61 @@
+{
+ "id": "29-sun-dies",
+ "title": "Suraj ka khatma kaise hoga? ☀️💀",
+ "caption": [
+  "سورج ہمیشہ نہیں رہے گا، مگر گھبرائیں نہیں، ابھی 5 ارب سال باقی ہیں 😅",
+  "ویڈیو اچھی لگی تو شیئر کریں 👇"
+ ],
+ "hashtags": "#sun #space #future #urdufacts #science",
+ "key": [
+  "سورج",
+  "پانچ",
+  "ارب",
+  "سرخ",
+  "دیو",
+  "عطارد",
+  "زہرہ",
+  "سمندر",
+  "سفید",
+  "بونا"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Sun",
+  "https://en.wikipedia.org/wiki/Red_giant",
+  "https://en.wikipedia.org/wiki/White_dwarf"
+ ],
+ "scenes": [
+  {
+   "text": "ایک دن سورج بھی ختم ہو جائے گا! مگر کیسے؟",
+   "type": "space",
+   "main": "sun",
+   "action": "spin"
+  },
+  {
+   "text": "تقریباً پانچ ارب سال بعد، اس کا ایندھن ختم ہونے لگے گا، اور یہ پھولنا شروع کرے گا۔",
+   "type": "space",
+   "main": "sun",
+   "action": "grow",
+   "label": "5,000,000,000"
+  },
+  {
+   "text": "یہ ایک سرخ دیو بن کر، عطارد اور زہرہ کو نگل جائے گا!",
+   "type": "space",
+   "main": "venus",
+   "second": "sun",
+   "action": "approach"
+  },
+  {
+   "text": "زمین کے سمندر تو اس سے بہت پہلے ہی، بھاپ بن کر اڑ چکے ہوں گے۔",
+   "type": "space",
+   "main": "earth",
+   "state": "burnt",
+   "action": "spin"
+  },
+  {
+   "text": "آخر میں سورج سکڑ کر، صرف زمین جتنا رہ جائے گا!",
+   "type": "space",
+   "main": "sun",
+   "action": "shrink"
+  }
+ ]
+}

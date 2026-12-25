@@ -1,0 +1,84 @@
+{
+ "id": "07-dino-asteroid",
+ "title": "Dinosaurs ka khatma kaise hua? ☄️🦖",
+ "caption": [
+  "6 کروڑ 60 لاکھ سال پہلے ایک پتھر نے ڈائنوسارز کی کہانی ختم کر دی۔",
+  "اگر ڈائنوسار آج زندہ ہوتے تو کیا ہوتا؟ کمنٹ کریں 👇"
+ ],
+ "hashtags": "#dinosaur #asteroid #urdufacts #history #science",
+ "key": [
+  "ڈائنوسار",
+  "چھ",
+  "کروڑ",
+  "دس",
+  "کلومیٹر",
+  "ایورسٹ",
+  "شہابیہ",
+  "اندھیرا",
+  "پچھتر",
+  "فیصد",
+  "مٹ",
+  "پرندے"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Chicxulub_crater",
+  "https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event"
+ ],
+ "scenes": [
+  {
+   "text": "زمین پر کبھی ان کا راج تھا، پھر ایک ہی دن نے سب کچھ بدل دیا!",
+   "type": "hero",
+   "obj": "trex",
+   "env": "day",
+   "motion": "walk"
+  },
+  {
+   "text": "چھ کروڑ ساٹھ لاکھ سال پہلے، ایک شہابیہ زمین سے آ ٹکرایا!",
+   "type": "space",
+   "main": "earth",
+   "second": "asteroid",
+   "action": "collide"
+  },
+  {
+   "text": "یہ تقریباً دس کلومیٹر چوڑا تھا، یعنی ماؤنٹ ایورسٹ سے بھی بڑا!",
+   "type": "compare",
+   "items": [
+    {
+     "obj": "burj_khalifa",
+     "label": "828 m"
+    },
+    {
+     "obj": "mountain",
+     "label": "8,849 m"
+    },
+    {
+     "obj": "asteroid",
+     "label": "10 km"
+    }
+   ],
+   "env": "desert"
+  },
+  {
+   "text": "دھول نے سورج کو چھپا دیا، اور زمین مہینوں تک اندھیرے اور سردی میں ڈوب گئی۔",
+   "type": "space",
+   "main": "earth",
+   "state": "dark",
+   "action": "spin"
+  },
+  {
+   "text": "زمین کے پچھتر فیصد جاندار، ہمیشہ کے لیے مٹ گئے!",
+   "type": "hero",
+   "obj": "trex",
+   "env": "snow",
+   "motion": "shrink",
+   "label": "75%"
+  },
+  {
+   "text": "مگر سب نہیں مرے! آج کے پرندے، انہی ڈائنوسارز کی اولاد ہیں۔",
+   "type": "hero",
+   "obj": "bird",
+   "env": "sunset",
+   "motion": "turn"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "id": "30-trex-vs",
+ "title": "T-Rex insaan se kitna bara tha? 🦖😨",
+ "caption": [
+  "ٹی ریکس کا ایک دانت 30 سینٹی میٹر تک لمبا ہوتا تھا!",
+  "اگر یہ آپ کے پیچھے بھاگے تو کیا کریں گے؟ 😂👇"
+ ],
+ "hashtags": "#trex #dinosaur #urdufacts #animals #history",
+ "key": [
+  "ٹی",
+  "ریکس",
+  "بارہ",
+  "میٹر",
+  "دانت",
+  "تیس",
+  "ہاتھی",
+  "انسان",
+  "قریب"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Tyrannosaurus"
+ ],
+ "scenes": [
+  {
+   "text": "اگر یہ جانور آج آپ کے سامنے آ جائے، تو کیا ہوگا؟",
+   "type": "hero",
+   "obj": "trex",
+   "env": "sunset",
+   "motion": "walk"
+  },
+  {
+   "text": "ٹی ریکس بارہ میٹر لمبا، اور آٹھ ٹن سے بھی زیادہ بھاری تھا!",
+   "type": "compare",
+   "items": [
+    {
+     "obj": "person",
+     "label": "1.7 m"
+    },
+    {
+     "obj": "elephant",
+     "label": "3.3 m"
+    },
+    {
+     "obj": "trex",
+     "label": "T-Rex"
+    }
+   ]
+  },
+  {
+   "text": "اس کا ایک دانت، تیس سینٹی میٹر تک لمبا ہوتا تھا۔ یعنی اسکول کے فٹے جتنا!",
+   "type": "hero",
+   "obj": "trex",
+   "env": "day",
+   "motion": "turn",
+   "label": "30 cm"
+  },
+  {
+   "text": "اور حیرت کی بات یہ ہے، کہ ٹی ریکس وقت کے لحاظ سے، اہرامِ مصر کے زیادہ قریب ہے،",
+   "type": "hero",
+   "obj": "pyramid",
+   "env": "desert",
+   "motion": "turn"
+  },
+  {
+   "text": "بہ نسبت اسٹیگوسارس ڈائنوسار کے! کیونکہ ان دونوں کے درمیان، آٹھ کروڑ سال کا فاصلہ تھا۔",
+   "type": "hero",
+   "obj": "trex",
+   "env": "snow",
+   "motion": "turn",
+   "label": "80,000,000"
+  }
+ ]
+}

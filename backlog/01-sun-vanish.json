@@ -1,0 +1,73 @@
+{
+ "id": "01-sun-vanish",
+ "title": "Agar Suraj achanak ghayab ho jaye to? ☀️😱",
+ "caption": [
+  "اگر سورج ابھی غائب ہو جائے، تو ہمیں پتا چلنے میں 8 منٹ سے زیادہ لگیں گے!",
+  "آپ کے خیال میں سب سے پہلے کیا ہوگا؟ کمنٹ میں بتائیں 👇"
+ ],
+ "hashtags": "#sun #space #kyahogaagar #urdufacts #science",
+ "key": [
+  "سورج",
+  "غائب",
+  "آٹھ",
+  "منٹ",
+  "اندھیرا",
+  "منفی",
+  "اٹھارہ",
+  "تہتر",
+  "سیدھی"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Sunlight",
+  "https://www.popsci.com/science/article/2013-07/if-sun-went-out-how-long-could-life-earth-survive/"
+ ],
+ "scenes": [
+  {
+   "text": "کیا ہوگا اگر سورج اچانک غائب ہو جائے؟",
+   "type": "space",
+   "main": "sun",
+   "action": "shrink"
+  },
+  {
+   "text": "پہلے آٹھ منٹ تک، ہمیں کچھ پتا ہی نہیں چلے گا! کیونکہ سورج کی روشنی کو زمین تک آنے میں، اتنا ہی وقت لگتا ہے۔",
+   "type": "city",
+   "effect": "calm",
+   "counter": {
+    "from": 0,
+    "to": 8,
+    "unit": "min"
+   }
+  },
+  {
+   "text": "پھر اچانک، ہر طرف اندھیرا چھا جائے گا!",
+   "type": "city",
+   "effect": "dark"
+  },
+  {
+   "text": "زمین سورج کی کشش سے آزاد ہو کر، سیدھی خلا میں نکل جائے گی۔",
+   "type": "space",
+   "main": "earth",
+   "state": "dark",
+   "action": "spin",
+   "label": "107,000 km/h"
+  },
+  {
+   "text": "ایک ہفتے کے اندر، اوسط درجہ حرارت، منفی اٹھارہ ڈگری سے نیچے گر جائے گا۔",
+   "type": "city",
+   "effect": "freeze",
+   "counter": {
+    "from": 15,
+    "to": -18,
+    "unit": "°C"
+   }
+  },
+  {
+   "text": "اور ایک سال میں منفی تہتر! پوری زمین، برف کا گولا بن جائے گی۔",
+   "type": "space",
+   "main": "earth",
+   "state": "frozen",
+   "action": "spin",
+   "label": "-73 °C"
+  }
+ ]
+}

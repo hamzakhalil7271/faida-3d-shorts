@@ -1,0 +1,86 @@
+{
+ "id": "06-planet-sizes",
+ "title": "Zameen asal mein kitni choti hai? 🌍🤯",
+ "caption": [
+  "سورج کے اندر تقریباً 13 لاکھ زمینیں آ سکتی ہیں! ہم کتنے چھوٹے ہیں 🤯",
+  "سبحان اللہ لکھیں اگر آپ بھی حیران ہیں 👇"
+ ],
+ "hashtags": "#space #planets #jupiter #urdufacts #science",
+ "key": [
+  "زمین",
+  "چھوٹی",
+  "چاند",
+  "پچاس",
+  "مشتری",
+  "تیرہ",
+  "سو",
+  "سورج",
+  "لاکھ"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Jupiter",
+  "https://en.wikipedia.org/wiki/Sun",
+  "https://en.wikipedia.org/wiki/Moon"
+ ],
+ "scenes": [
+  {
+   "text": "آپ کو لگتا ہے زمین بہت بڑی ہے؟ ذرا یہ دیکھیں!",
+   "type": "space",
+   "main": "earth",
+   "action": "spin"
+  },
+  {
+   "text": "چاند اتنا چھوٹا ہے، کہ زمین کے اندر، تقریباً پچاس چاند آ جائیں۔",
+   "type": "compare",
+   "items": [
+    {
+     "obj": "moon",
+     "label": "3,474 km"
+    },
+    {
+     "obj": "earth",
+     "label": "12,742 km"
+    }
+   ]
+  },
+  {
+   "text": "لیکن مشتری کے سامنے زمین، ایک چھوٹی سی گیند ہے! اس میں تیرہ سو زمینیں آ سکتی ہیں۔",
+   "type": "compare",
+   "items": [
+    {
+     "obj": "earth",
+     "label": "12,742 km"
+    },
+    {
+     "obj": "jupiter",
+     "label": "139,820 km"
+    }
+   ]
+  },
+  {
+   "text": "اور سورج؟ اس کے اندر، تیرہ لاکھ زمینیں سما جائیں!",
+   "type": "compare",
+   "items": [
+    {
+     "obj": "earth",
+     "label": "Earth"
+    },
+    {
+     "obj": "jupiter",
+     "label": "Jupiter"
+    },
+    {
+     "obj": "sun",
+     "label": "1,392,700 km"
+    }
+   ]
+  },
+  {
+   "text": "اور سورج خود بھی، صرف ایک درمیانے سائز کا ستارہ ہے!",
+   "type": "space",
+   "main": "sun",
+   "second": "earth",
+   "action": "orbit"
+  }
+ ]
+}

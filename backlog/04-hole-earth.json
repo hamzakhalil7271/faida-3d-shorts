@@ -1,0 +1,80 @@
+{
+ "id": "04-hole-earth",
+ "title": "Agar Zameen ke aar paar surakh mein koodein to? 🕳️😱",
+ "caption": [
+  "زمین کے آر پار سوراخ میں چھلانگ لگائیں تو دوسری طرف پہنچنے میں صرف 38 منٹ لگیں گے!",
+  "کیا آپ چھلانگ لگائیں گے؟ ہاں یا نہیں 👇"
+ ],
+ "hashtags": "#earth #kyahogaagar #urdufacts #science #physics",
+ "key": [
+  "سوراخ",
+  "چھلانگ",
+  "بارہ",
+  "ہزار",
+  "مرکز",
+  "پانچ",
+  "دو",
+  "ڈگری",
+  "اڑتیس",
+  "منٹ",
+  "واپس",
+  "بارہ"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Gravity_train",
+  "https://en.wikipedia.org/wiki/Earth%27s_inner_core",
+  "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole"
+ ],
+ "scenes": [
+  {
+   "text": "کیا ہوگا اگر آپ زمین کے آر پار سوراخ میں چھلانگ لگا دیں؟",
+   "type": "space",
+   "main": "earth",
+   "action": "spin"
+  },
+  {
+   "text": "زمین بارہ ہزار سات سو کلومیٹر موٹی ہے۔ آپ گرتے جائیں گے، اور رفتار بڑھتی جائے گی!",
+   "type": "core",
+   "obj": "person"
+  },
+  {
+   "text": "زمین کے مرکز میں گرمی، پانچ ہزار ڈگری سے بھی زیادہ ہے۔ تقریباً سورج کی سطح جتنی!",
+   "type": "space",
+   "main": "sun",
+   "action": "spin",
+   "label": "5,200 °C"
+  },
+  {
+   "text": "اگر آپ کسی طرح بچ گئے، تو صرف اڑتیس منٹ میں، دنیا کے دوسری طرف ہوں گے!",
+   "type": "core",
+   "obj": "person",
+   "counter": {
+    "from": 0,
+    "to": 38,
+    "unit": "min"
+   }
+  },
+  {
+   "text": "مگر رکیں گے نہیں! کشش آپ کو واپس کھینچ لے گی، اور آپ جھولے کی طرح آتے جاتے رہیں گے۔",
+   "type": "core",
+   "obj": "person",
+   "counter": {
+    "from": 38,
+    "to": 76,
+    "unit": "min"
+   }
+  },
+  {
+   "text": "اور حقیقت میں؟ انسان آج تک، صرف بارہ کلومیٹر گہرا سوراخ کر سکا ہے!",
+   "type": "hero",
+   "obj": "person",
+   "env": "desert",
+   "motion": "turn",
+   "counter": {
+    "from": 0,
+    "to": 12,
+    "unit": "km"
+   }
+  }
+ ]
+}

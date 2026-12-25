@@ -1,0 +1,62 @@
+{
+ "id": "13-everest-ocean",
+ "title": "Everest ko samandar mein dubo dein to? 🏔️🌊",
+ "caption": [
+  "ایورسٹ بھی سمندر کی سب سے گہری جگہ میں غائب ہو جائے گا، اوپر 2 کلومیٹر پانی بچے گا!",
+  "پہاڑ یا سمندر، آپ کو کیا پسند ہے؟ 👇"
+ ],
+ "hashtags": "#everest #ocean #marianatrench #kyahogaagar #urdufacts",
+ "key": [
+  "ایورسٹ",
+  "سمندر",
+  "گہری",
+  "ڈوب",
+  "دو",
+  "کلومیٹر",
+  "پانی",
+  "گیارہ",
+  "درجن",
+  "گہرائی"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Challenger_Deep",
+  "https://en.wikipedia.org/wiki/Mount_Everest"
+ ],
+ "scenes": [
+  {
+   "text": "کیا ہوگا اگر ماؤنٹ ایورسٹ کو سمندر میں ڈال دیں؟",
+   "type": "ocean",
+   "obj": "mountain",
+   "action": "drop"
+  },
+  {
+   "text": "ایورسٹ آٹھ ہزار آٹھ سو انچاس میٹر اونچا ہے، یعنی دس سے زیادہ برج خلیفہ!",
+   "type": "stack",
+   "obj": "burj_khalifa",
+   "count": 10,
+   "target": "mountain",
+   "label": "8,849 m"
+  },
+  {
+   "text": "لیکن سمندر کی سب سے گہری جگہ، تقریباً گیارہ ہزار میٹر گہری ہے۔ پورا پہاڑ ڈوب جائے گا!",
+   "type": "dive",
+   "obj": "mountain",
+   "from_m": 0,
+   "to_m": 10935
+  },
+  {
+   "text": "اور اس کی چوٹی کے اوپر بھی، دو کلومیٹر پانی ہوگا!",
+   "type": "ocean",
+   "obj": "ship",
+   "action": "float",
+   "label": "2 km"
+  },
+  {
+   "text": "اور یقین کریں، آج تک صرف چند درجن لوگ ہی، اس گہرائی تک پہنچ سکے ہیں!",
+   "type": "dive",
+   "obj": "person",
+   "from_m": 9000,
+   "to_m": 10935
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "id": "22-venus",
+ "title": "Yahan ek din, ek saal se bara hai! 🪐🔥",
+ "caption": [
+  "زہرہ پر ایک دن پورے سال سے لمبا ہوتا ہے!",
+  "ایسی جگہ رہنا چاہیں گے جہاں سالگرہ ہر روز ہو؟ 😂👇"
+ ],
+ "hashtags": "#venus #planets #space #urdufacts #science",
+ "key": [
+  "زہرہ",
+  "دن",
+  "سال",
+  "دو",
+  "تینتالیس",
+  "پچیس",
+  "سو",
+  "چار",
+  "چونسٹھ",
+  "الٹا",
+  "مغرب"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Venus"
+ ],
+ "scenes": [
+  {
+   "text": "اس سیارے پر، ایک دن پورے سال سے لمبا ہوتا ہے!",
+   "type": "space",
+   "main": "venus",
+   "action": "spin"
+  },
+  {
+   "text": "زہرہ اپنے گرد ایک چکر، زمین کے دو سو تینتالیس دنوں میں پورا کرتا ہے۔",
+   "type": "space",
+   "main": "venus",
+   "action": "grow",
+   "counter": {
+    "from": 0,
+    "to": 243,
+    "unit": "days"
+   }
+  },
+  {
+   "text": "مگر سورج کے گرد چکر، صرف دو سو پچیس دنوں میں لگا لیتا ہے!",
+   "type": "space",
+   "main": "sun",
+   "second": "venus",
+   "action": "orbit",
+   "label": "225 days"
+  },
+  {
+   "text": "وہاں گرمی، چار سو چونسٹھ ڈگری ہے! اتنی کہ سیسہ بھی پگھل جائے۔",
+   "type": "hero",
+   "obj": "volcano",
+   "env": "sunset",
+   "motion": "turn",
+   "label": "464 °C"
+  },
+  {
+   "text": "اور یہ الٹا گھومتا ہے، اس لیے وہاں سورج، مغرب سے نکلتا ہے!",
+   "type": "space",
+   "main": "venus",
+   "second": "sun",
+   "action": "approach"
+  }
+ ]
+}

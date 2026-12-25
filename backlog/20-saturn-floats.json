@@ -1,0 +1,64 @@
+{
+ "id": "20-saturn-floats",
+ "title": "Ye planet paani par tair sakta hai! 🪐🌊",
+ "caption": [
+  "زحل اتنا ہلکا ہے کہ اگر اتنا بڑا سمندر ہوتا تو یہ اس پر تیرتا!",
+  "زحل آپ کا پسندیدہ سیارہ ہے؟ 👇"
+ ],
+ "hashtags": "#saturn #planets #space #urdufacts #science",
+ "key": [
+  "زحل",
+  "تیر",
+  "پانی",
+  "ہلکا",
+  "گیس",
+  "سات",
+  "سو",
+  "حلقے",
+  "برف"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Saturn",
+  "https://en.wikipedia.org/wiki/Rings_of_Saturn"
+ ],
+ "scenes": [
+  {
+   "text": "یہ دیوہیکل سیارہ، پانی پر تیر سکتا ہے!",
+   "type": "ocean",
+   "obj": "saturn",
+   "action": "float"
+  },
+  {
+   "text": "زحل اتنا بڑا ہے، کہ اس کے اندر سات سو سے زیادہ زمینیں آ جائیں۔",
+   "type": "compare",
+   "items": [
+    {
+     "obj": "earth",
+     "label": "12,742 km"
+    },
+    {
+     "obj": "saturn",
+     "label": "116,460 km"
+    }
+   ]
+  },
+  {
+   "text": "لیکن یہ زیادہ تر گیس سے بنا ہے، اس لیے پانی سے بھی ہلکا ہے!",
+   "type": "space",
+   "main": "saturn",
+   "action": "spin"
+  },
+  {
+   "text": "اس کے خوبصورت حلقے، برف اور پتھر کے کروڑوں ٹکڑوں سے بنے ہیں۔",
+   "type": "space",
+   "main": "saturn",
+   "action": "grow"
+  },
+  {
+   "text": "بس مسئلہ یہ ہے، کہ اتنا بڑا سمندر کہاں سے لائیں؟",
+   "type": "ocean",
+   "obj": "saturn",
+   "action": "drop"
+  }
+ ]
+}

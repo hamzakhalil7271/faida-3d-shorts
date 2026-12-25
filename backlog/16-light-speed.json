@@ -1,0 +1,67 @@
+{
+ "id": "16-light-speed",
+ "title": "Roshni kitni tez hai? ⚡🌍",
+ "caption": [
+  "روشنی ایک سیکنڈ میں زمین کے ساڑھے سات چکر لگا سکتی ہے!",
+  "سورج کو دیکھیں تو آپ 8 منٹ پرانا سورج دیکھ رہے ہیں 🤯"
+ ],
+ "hashtags": "#light #space #science #urdufacts #speed",
+ "key": [
+  "روشنی",
+  "سیکنڈ",
+  "ساڑھے",
+  "سات",
+  "چکر",
+  "چاند",
+  "سورج",
+  "آٹھ",
+  "منٹ",
+  "چار",
+  "سال",
+  "ماضی"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Speed_of_light",
+  "https://en.wikipedia.org/wiki/Proxima_Centauri"
+ ],
+ "scenes": [
+  {
+   "text": "ایک سیکنڈ میں روشنی کہاں تک پہنچ سکتی ہے؟",
+   "type": "space",
+   "main": "sun",
+   "action": "grow"
+  },
+  {
+   "text": "یہ ایک سیکنڈ میں، پوری زمین کے ساڑھے سات چکر لگا سکتی ہے!",
+   "type": "space",
+   "main": "earth",
+   "action": "fast",
+   "counter": {
+    "from": 0,
+    "to": 300000,
+    "unit": "km/s"
+   }
+  },
+  {
+   "text": "چاند تک پہنچنے میں، صرف ایک اعشاریہ تین سیکنڈ!",
+   "type": "space",
+   "main": "earth",
+   "second": "moon",
+   "action": "recede",
+   "label": "1.3 s"
+  },
+  {
+   "text": "سورج سے زمین تک، آٹھ منٹ بیس سیکنڈ۔",
+   "type": "space",
+   "main": "sun",
+   "second": "earth",
+   "action": "orbit",
+   "label": "8:20"
+  },
+  {
+   "text": "لیکن سورج کے بعد سب سے قریبی ستارے تک، چار سال سے بھی زیادہ! یعنی آسمان دیکھنا، ماضی دیکھنا ہے۔",
+   "type": "zoomout",
+   "obj": "person"
+  }
+ ]
+}

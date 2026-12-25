@@ -1,0 +1,63 @@
+{
+ "id": "14-weight-planets",
+ "title": "Doosre planets par aap ka wazan kitna hoga? ⚖️🪐",
+ "caption": [
+  "وزن کم کرنا ہے؟ چاند پر چلے جائیں! 😂",
+  "آپ کا وزن کتنا ہے؟ 6 سے تقسیم کریں، یہ چاند والا وزن ہے 👇"
+ ],
+ "hashtags": "#planets #weight #moon #jupiter #urdufacts",
+ "key": [
+  "وزن",
+  "ساٹھ",
+  "چاند",
+  "دس",
+  "مریخ",
+  "تیئیس",
+  "مشتری",
+  "ڈیڑھ",
+  "سو",
+  "سورج"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Surface_gravity",
+  "https://en.wikipedia.org/wiki/Gravity_of_Mars"
+ ],
+ "scenes": [
+  {
+   "text": "اگر زمین پر آپ کا وزن ساٹھ کلو ہے، تو دوسرے سیاروں پر کتنا ہوگا؟",
+   "type": "hero",
+   "obj": "person",
+   "env": "day",
+   "motion": "turn",
+   "label": "60 kg"
+  },
+  {
+   "text": "چاند پر صرف دس کلو! وہاں آپ چھ گنا اونچا اچھل سکیں گے۔",
+   "type": "space",
+   "main": "moon",
+   "action": "grow",
+   "label": "10 kg"
+  },
+  {
+   "text": "مریخ پر تقریباً تیئیس کلو۔",
+   "type": "space",
+   "main": "mars",
+   "action": "grow",
+   "label": "23 kg"
+  },
+  {
+   "text": "لیکن مشتری پر، ڈیڑھ سو کلو! وہاں کھڑا ہونا بھی مشکل ہو جائے گا۔",
+   "type": "space",
+   "main": "jupiter",
+   "action": "grow",
+   "label": "152 kg"
+  },
+  {
+   "text": "اور سورج پر؟ سولہ سو کلو سے بھی زیادہ، یعنی ایک گاڑی جتنا!",
+   "type": "space",
+   "main": "sun",
+   "action": "grow",
+   "label": "1,670 kg"
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+name: Make 3D video
+on:
+  schedule:            # one new video a day; the second run only works if the first one failed
+    - cron: '20 0 * * *'
+    - cron: '20 5 * * *'
+  workflow_dispatch:
+    inputs:
+      episode: {description: 'Episode number or id (empty = next one)', required: false, default: ''}
+permissions: {contents: write, issues: write}
+concurrency: {group: 'make-${{ github.event_name }}-${{ inputs.episode }}', cancel-in-progress: false}
+env: {PYTHONUNBUFFERED: '1', APT: 'libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3 libfribidi0 ffmpeg'}
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs: {id: '${{ steps.p.outputs.id }}', matrix: '${{ steps.s.outputs.matrix }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13', cache: pip}
+      - id: p
+        env: {EVENT: '${{ github.event_name }}', PICK: '${{ inputs.episode }}'}
+        run: python plan.py
+      - name: Write new episodes when the stock runs low
+        if: steps.p.outputs.left != '' && fromJSON(steps.p.outputs.left || '99') < 8 && inputs.episode == ''
+        continue-on-error: true
+        env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}'}
+        run: |
+          python writer.py 2
+          git config user.name facts-bot; git config user.email facts-bot@users.noreply.github.com
+          git add backlog; git diff --cached --quiet || { git commit -qm "New episodes"; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done; }
+      - name: Warn when the stock is nearly empty
+        if: steps.p.outputs.left != '' && fromJSON(steps.p.outputs.left || '99') < 4 && inputs.episode == ''
+        env: {GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}'}
+        run: '[ "$(gh issue list --search "Episodes running out in:title" --json number -q length)" != 0 ] || gh issue create -t "Episodes running out" -b "Fewer than 4 scripts are left. Add scripts or check the writer step."'
+      - name: Voice
+        if: steps.p.outputs.id != ''
+        run: |
+          pip install -q edge-tts==7.4.2 aiohttp==3.14.5 numpy==2.5.5
+          python validate.py "backlog/${{ steps.p.outputs.id }}.json"
+          python make.py voice "backlog/${{ steps.p.outputs.id }}.json" work
+      - id: s
+        if: steps.p.outputs.id != ''
+        run: python shards.py
+      - uses: actions/upload-artifact@v4
+        if: steps.p.outputs.id != ''
+        with: {name: voice, path: work, retention-days: 2}
+  render:
+    needs: plan
+    if: needs.plan.outputs.id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: '${{ fromJSON(needs.plan.outputs.matrix) }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13', cache: pip}
+      - uses: actions/download-artifact@v4
+        with: {name: voice, path: work}
+      - run: sudo apt-get update -qq && sudo apt-get install -yqq $APT >/dev/null && pip install -q -r requirements.txt
+      - run: |
+          r() { python engine.py work/scenes.json ${{ matrix.scene }} work/f${{ matrix.scene }} all .6667 ${{ matrix.part }}; }
+          r || r
+      - uses: actions/upload-artifact@v4
+        with: {name: 'part-${{ matrix.name }}', path: work/f*, retention-days: 2}
+  finish:
+    needs: [plan, render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env: {ID: '${{ needs.plan.outputs.id }}', GH_TOKEN: '${{ github.token }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13', cache: pip}
+      - uses: actions/download-artifact@v4
+        with: {path: art}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -yqq $APT >/dev/null && pip install -q pillow==13.0.0 numpy==2.5.5 scipy==1.18.1
+          mkdir -p work && cp -r art/voice/. work/ && for d in art/part-*; do cp -r $d/. work/; done; ls work
+          python make.py compose work "$ID.mp4"
+          python release_json.py "$ID" "${{ github.repository }}"
+          gh release delete "$ID" -y --cleanup-tag 2>/dev/null || true
+          gh release create "$ID" "$ID.mp4" "$ID-cover.jpg" -t "$ID" -n "$(python -c "import json;print(json.load(open('ready/$ID.json'))['title'])")"
+          git config user.name facts-bot; git config user.email facts-bot@users.noreply.github.com
+          git add ready; git commit -qm "Ready: $ID"; for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 7; done; exit 1
+  alarm:
+    needs: [plan, render, finish]
+    if: failure()
+    runs-on: ubuntu-24.04
+    steps:
+      - env: {GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}'}
+        run: gh issue create -t "3D video failed" -b "Run https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }} failed. The old style video is posted instead."

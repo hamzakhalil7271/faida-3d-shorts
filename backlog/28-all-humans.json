@@ -1,0 +1,63 @@
+{
+ "id": "28-all-humans",
+ "title": "Agar saari duniya Karachi aa jaye to? 👨‍👩‍👧‍👦🏙️",
+ "caption": [
+  "دنیا کے 8 ارب لوگ کراچی میں کھڑے ہو سکتے ہیں!",
+  "پھر ٹریفک کا سوچیں 😂 کراچی والے کمنٹ کریں 👇"
+ ],
+ "hashtags": "#karachi #pakistan #kyahogaagar #urdufacts #world",
+ "key": [
+  "آٹھ",
+  "ارب",
+  "کراچی",
+  "کھڑے",
+  "ساڑھے",
+  "تین",
+  "ہزار",
+  "کلومیٹر",
+  "دو"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Karachi",
+  "https://en.wikipedia.org/wiki/World_population"
+ ],
+ "scenes": [
+  {
+   "text": "کیا ہوگا اگر دنیا کے سارے لوگ، کراچی آ جائیں؟",
+   "type": "city",
+   "effect": "calm"
+  },
+  {
+   "text": "دنیا میں اس وقت، آٹھ ارب سے زیادہ لوگ ہیں۔",
+   "type": "space",
+   "main": "earth",
+   "action": "spin",
+   "counter": {
+    "from": 0,
+    "to": 8,
+    "unit": "billion"
+   }
+  },
+  {
+   "text": "اور کراچی کا رقبہ، ساڑھے تین ہزار مربع کلومیٹر ہے۔",
+   "type": "zoomout",
+   "obj": "person"
+  },
+  {
+   "text": "حساب لگائیں، تو ہر دو یا تین لوگوں کو، ایک مربع میٹر جگہ ملے گی۔ یعنی سب کھڑے ہو سکتے ہیں!",
+   "type": "hero",
+   "obj": "person",
+   "env": "day",
+   "motion": "turn",
+   "count": 12
+  },
+  {
+   "text": "مگر ایک ساتھ چھلانگ لگائیں، تو بھی زمین اپنی جگہ سے نہیں ہلے گی! کیونکہ زمین بہت، بہت بھاری ہے۔",
+   "type": "hero",
+   "obj": "person",
+   "env": "sunset",
+   "motion": "shake",
+   "count": 12
+  }
+ ]
+}

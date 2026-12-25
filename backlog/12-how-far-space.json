@@ -1,0 +1,72 @@
+{
+ "id": "12-how-far-space",
+ "title": "Khala hamare sar se sirf itni door hai! 🚀😲",
+ "caption": [
+  "خلا آپ سے صرف 100 کلومیٹر دور ہے، یعنی گاڑی کے ایک گھنٹے جتنا سفر!",
+  "آپ خلا میں جانا چاہیں گے؟ ہاں یا نہیں 👇"
+ ],
+ "hashtags": "#space #rocket #iss #urdufacts #science",
+ "key": [
+  "خلا",
+  "سو",
+  "کلومیٹر",
+  "گھنٹہ",
+  "گھنٹے",
+  "چار",
+  "اٹھائیس",
+  "نوے",
+  "منٹ",
+  "سولہ",
+  "سورج"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/K%C3%A1rm%C3%A1n_line",
+  "https://en.wikipedia.org/wiki/International_Space_Station"
+ ],
+ "scenes": [
+  {
+   "text": "آپ کو لگتا ہے خلا بہت دور ہے؟ غلط!",
+   "type": "hero",
+   "obj": "person",
+   "env": "day",
+   "motion": "turn"
+  },
+  {
+   "text": "خلا آپ کے سر سے، صرف سو کلومیٹر اوپر شروع ہو جاتا ہے۔ اگر گاڑی اوپر چل سکتی، تو بس ایک گھنٹہ لگتا!",
+   "type": "zoomout",
+   "obj": "car",
+   "counter": {
+    "from": 0,
+    "to": 100,
+    "unit": "km"
+   }
+  },
+  {
+   "text": "خلائی اسٹیشن، چار سو کلومیٹر اوپر ہے، اور اٹھائیس ہزار کلومیٹر فی گھنٹہ سے اڑ رہا ہے!",
+   "type": "space",
+   "main": "earth",
+   "action": "fast",
+   "counter": {
+    "from": 0,
+    "to": 28000,
+    "unit": "km/h"
+   }
+  },
+  {
+   "text": "یہ صرف نوے منٹ میں، پوری زمین کا چکر لگا لیتا ہے۔",
+   "type": "space",
+   "main": "earth",
+   "second": "rocket",
+   "action": "orbit",
+   "label": "90 min"
+  },
+  {
+   "text": "اسی لیے وہاں رہنے والے، ایک دن میں سولہ بار سورج نکلتا دیکھتے ہیں!",
+   "type": "space",
+   "main": "earth",
+   "second": "sun",
+   "action": "approach",
+   "label": "×16"
+  }
+ ]
+}

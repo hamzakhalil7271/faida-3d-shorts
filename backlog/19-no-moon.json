@@ -1,0 +1,56 @@
+{
+ "id": "19-no-moon",
+ "title": "Agar Chand na hota to? 🌑😨",
+ "caption": [
+  "چاند صرف خوبصورت نہیں، یہ زمین کا محافظ بھی ہے!",
+  "چاند کے لیے ایک ❤️ تو بنتا ہے 👇"
+ ],
+ "hashtags": "#moon #chand #kyahogaagar #urdufacts #space",
+ "key": [
+  "چاند",
+  "نہ",
+  "راتیں",
+  "اندھیری",
+  "لہریں",
+  "سورج",
+  "دن",
+  "گھنٹے",
+  "جھکاؤ",
+  "موسم"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Moon",
+  "https://en.wikipedia.org/wiki/Tide",
+  "https://en.wikipedia.org/wiki/Axial_tilt"
+ ],
+ "scenes": [
+  {
+   "text": "کیا ہوتا اگر ہمارا چاند ہی نہ ہوتا؟",
+   "type": "space",
+   "main": "moon",
+   "action": "shrink"
+  },
+  {
+   "text": "سب سے پہلے، راتیں بہت زیادہ اندھیری ہوتیں۔",
+   "type": "city",
+   "effect": "dark"
+  },
+  {
+   "text": "سمندر کی لہریں بہت چھوٹی رہ جاتیں، کیونکہ صرف سورج انہیں کھینچتا۔",
+   "type": "ocean",
+   "obj": "ship",
+   "action": "float"
+  },
+  {
+   "text": "زمین تیز گھومتی، اور ہمارا دن چوبیس گھنٹے سے کہیں چھوٹا ہوتا! کیونکہ چاند ہی زمین کی رفتار کم کرتا آیا ہے۔",
+   "type": "space",
+   "main": "earth",
+   "action": "fast"
+  },
+  {
+   "text": "چاند زمین کے جھکاؤ کو بھی سنبھالتا ہے۔ اس کے بغیر، موسم بے قابو ہو سکتے تھے!",
+   "type": "city",
+   "effect": "wind"
+  }
+ ]
+}

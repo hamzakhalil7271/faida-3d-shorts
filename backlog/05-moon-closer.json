@@ -1,0 +1,75 @@
+{
+ "id": "05-moon-closer",
+ "title": "Agar Chand aadhe faslay par aa jaye to? 🌕🌊",
+ "caption": [
+  "چاند ہر سال زمین سے تقریباً 3.8 سینٹی میٹر دور جا رہا ہے! لیکن اگر یہ قریب آ جائے تو؟",
+  "چاند سے محبت کرنے والوں کو شیئر کریں 🌙"
+ ],
+ "hashtags": "#moon #chand #kyahogaagar #urdufacts #space",
+ "key": [
+  "چاند",
+  "آدھے",
+  "قریب",
+  "دگنا",
+  "آٹھ",
+  "گنا",
+  "لہریں",
+  "ڈوبتے",
+  "دور",
+  "تین",
+  "سینٹی"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Moon",
+  "https://en.wikipedia.org/wiki/Tidal_force",
+  "https://en.wikipedia.org/wiki/Lunar_distance"
+ ],
+ "scenes": [
+  {
+   "text": "کیا ہوگا اگر چاند، زمین کے آدھے فاصلے پر آ جائے؟",
+   "type": "space",
+   "main": "earth",
+   "second": "moon",
+   "action": "approach"
+  },
+  {
+   "text": "ابھی چاند ہم سے، تین لاکھ چوراسی ہزار کلومیٹر دور ہے۔",
+   "type": "space",
+   "main": "earth",
+   "second": "moon",
+   "action": "orbit",
+   "counter": {
+    "from": 0,
+    "to": 384400,
+    "unit": "km"
+   }
+  },
+  {
+   "text": "قریب آ کر وہ آسمان میں، دگنا بڑا نظر آئے گا!",
+   "type": "space",
+   "main": "moon",
+   "action": "grow",
+   "label": "×2"
+  },
+  {
+   "text": "لیکن مسئلہ یہ ہے کہ سمندر کی لہریں چاند کی کشش سے بنتی ہیں، اور یہ کشش آٹھ گنا بڑھ جائے گی!",
+   "type": "ocean",
+   "obj": "ship",
+   "action": "float",
+   "label": "×8"
+  },
+  {
+   "text": "ساحل کے شہر، ہر روز دو بار پانی میں ڈوبتے اور نکلتے رہیں گے!",
+   "type": "city",
+   "effect": "flood"
+  },
+  {
+   "text": "مگر حقیقت الٹ ہے! چاند ہر سال، تقریباً چار سینٹی میٹر ہم سے دور جا رہا ہے۔",
+   "type": "space",
+   "main": "earth",
+   "second": "moon",
+   "action": "recede",
+   "label": "3.8 cm"
+  }
+ ]
+}

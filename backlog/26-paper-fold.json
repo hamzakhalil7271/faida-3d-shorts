@@ -1,0 +1,83 @@
+{
+ "id": "26-paper-fold",
+ "title": "Kaghaz 42 dafa fold karein to Chand tak! 📄🌕",
+ "caption": [
+  "ایک کاغذ کو 42 بار تہہ کریں تو وہ چاند سے بھی آگے نکل جائے گا! یہ ہے ریاضی کا کمال 🤯",
+  "گھر پر کوشش کریں، 7 بار سے زیادہ نہیں ہوگا! 👇"
+ ],
+ "hashtags": "#math #paper #moon #urdufacts #kyahogaagar",
+ "key": [
+  "کاغذ",
+  "بیالیس",
+  "تہہ",
+  "چاند",
+  "تیئیس",
+  "برج",
+  "خلیفہ",
+  "ستائیس",
+  "ایورسٹ",
+  "دگنا"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Exponential_growth",
+  "https://en.wikipedia.org/wiki/Lunar_distance"
+ ],
+ "scenes": [
+  {
+   "text": "ایک کاغذ کو بیالیس بار تہہ کریں، تو وہ چاند تک پہنچ جائے گا!",
+   "type": "space",
+   "main": "earth",
+   "second": "moon",
+   "action": "approach",
+   "label": "×42"
+  },
+  {
+   "text": "کیونکہ ہر بار، اس کی موٹائی دگنی ہو جاتی ہے۔ دس بار میں صرف دس سینٹی میٹر۔",
+   "type": "hero",
+   "obj": "person",
+   "env": "day",
+   "motion": "turn",
+   "counter": {
+    "from": 0,
+    "to": 10,
+    "unit": "cm"
+   }
+  },
+  {
+   "text": "مگر تیئیس بار میں، برج خلیفہ سے بھی اونچا!",
+   "type": "hero",
+   "obj": "burj_khalifa",
+   "env": "sunset",
+   "motion": "grow",
+   "label": "839 m"
+  },
+  {
+   "text": "ستائیس بار میں، ماؤنٹ ایورسٹ سے بھی اوپر!",
+   "type": "hero",
+   "obj": "mountain",
+   "env": "snow",
+   "motion": "grow",
+   "label": "13.4 km"
+  },
+  {
+   "text": "اور بیالیس بار میں، چار لاکھ چالیس ہزار کلومیٹر! یعنی چاند سے بھی آگے۔",
+   "type": "space",
+   "main": "earth",
+   "second": "moon",
+   "action": "recede",
+   "counter": {
+    "from": 1,
+    "to": 439805,
+    "unit": "km"
+   }
+  },
+  {
+   "text": "لیکن اصل میں، عام کاغذ سات آٹھ بار سے زیادہ تہہ ہی نہیں ہوتا!",
+   "type": "hero",
+   "obj": "person",
+   "env": "desert",
+   "motion": "turn",
+   "label": "×7"
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "id": "10-olympus-mons",
+ "title": "Everest se 2.5 guna bara pahar! 🏔️🔴",
+ "caption": [
+  "نظام شمسی کا یہ پہاڑ ماؤنٹ ایورسٹ سے تقریباً ڈھائی گنا اونچا ہے!",
+  "آپ اس پر چڑھنا چاہیں گے؟ 👇"
+ ],
+ "hashtags": "#mars #everest #volcano #space #urdufacts",
+ "key": [
+  "ایورسٹ",
+  "بونا",
+  "مریخ",
+  "اولمپس",
+  "بائیس",
+  "کلومیٹر",
+  "ڈھائی",
+  "گنا",
+  "آتش",
+  "فشاں",
+  "اٹلی"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Olympus_Mons",
+  "https://en.wikipedia.org/wiki/Mount_Everest"
+ ],
+ "scenes": [
+  {
+   "text": "ماؤنٹ ایورسٹ بھی، اس پہاڑ کے سامنے بونا لگتا ہے!",
+   "type": "hero",
+   "obj": "mountain",
+   "env": "snow",
+   "motion": "turn",
+   "label": "8,849 m"
+  },
+  {
+   "text": "یہ پہاڑ زمین پر نہیں، بلکہ مریخ پر ہے۔",
+   "type": "space",
+   "main": "mars",
+   "action": "grow"
+  },
+  {
+   "text": "اس کا نام اولمپس مونس ہے، اور یہ تقریباً بائیس کلومیٹر اونچا ہے! یعنی ایورسٹ سے ڈھائی گنا۔",
+   "type": "compare",
+   "env": "desert",
+   "items": [
+    {
+     "obj": "burj_khalifa",
+     "label": "828 m"
+    },
+    {
+     "obj": "mountain",
+     "label": "8,849 m"
+    },
+    {
+     "obj": "volcano",
+     "size_m": 21900,
+     "label": "22 km"
+    }
+   ]
+  },
+  {
+   "text": "یہ ایک آتش فشاں ہے، اور اتنا چوڑا ہے، کہ پورے ملک اٹلی کو ڈھک لے!",
+   "type": "hero",
+   "obj": "volcano",
+   "env": "sunset",
+   "motion": "turn",
+   "label": "600 km"
+  },
+  {
+   "text": "مریخ پر کشش کم ہے، اسی لیے وہاں پہاڑ اتنے اونچے بن جاتے ہیں۔",
+   "type": "space",
+   "main": "mars",
+   "action": "spin"
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "id": "25-plane-to-sun",
+ "title": "Jahaz se Suraj tak kitne saal? ✈️☀️",
+ "caption": [
+  "ہوائی جہاز سے سورج تک پہنچنے میں 19 سال لگیں گے!",
+  "اتنا لمبا سفر؟ کھڑکی والی سیٹ کس کی؟ 😂👇"
+ ],
+ "hashtags": "#sun #airplane #space #urdufacts #kyahogaagar",
+ "key": [
+  "جہاز",
+  "سورج",
+  "انیس",
+  "سال",
+  "پندرہ",
+  "کروڑ",
+  "ایک",
+  "سو",
+  "سات",
+  "لاکھ",
+  "پارکر"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Astronomical_unit",
+  "https://en.wikipedia.org/wiki/Parker_Solar_Probe"
+ ],
+ "scenes": [
+  {
+   "text": "اگر ہوائی جہاز سورج تک جا سکتا، تو کتنے سال لگتے؟",
+   "type": "hero",
+   "obj": "airplane",
+   "env": "sunset",
+   "motion": "fly"
+  },
+  {
+   "text": "سورج ہم سے، پندرہ کروڑ کلومیٹر دور ہے۔",
+   "type": "space",
+   "main": "earth",
+   "second": "sun",
+   "action": "recede",
+   "counter": {
+    "from": 0,
+    "to": 150000000,
+    "unit": "km"
+   }
+  },
+  {
+   "text": "نو سو کی رفتار سے، بغیر رکے اڑیں، تو پورے انیس سال!",
+   "type": "hero",
+   "obj": "airplane",
+   "env": "night",
+   "motion": "shake",
+   "counter": {
+    "from": 0,
+    "to": 19,
+    "unit": "years"
+   }
+  },
+  {
+   "text": "جب آپ پہنچیں گے، تو سامنے زمین سے ایک سو نو گنا چوڑا آگ کا گولا ہوگا!",
+   "type": "compare",
+   "items": [
+    {
+     "obj": "earth",
+     "label": "Earth"
+    },
+    {
+     "obj": "sun",
+     "label": "×109"
+    }
+   ]
+  },
+  {
+   "text": "مگر انسان کا بنایا ایک خلائی جہاز، سات لاکھ کلومیٹر فی گھنٹہ کی رفتار سے، سورج کے قریب سے گزر چکا ہے!",
+   "type": "space",
+   "main": "sun",
+   "second": "rocket",
+   "action": "approach",
+   "label": "690,000 km/h"
+  }
+ ]
+}

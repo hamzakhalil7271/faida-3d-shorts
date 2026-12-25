@@ -1,0 +1,78 @@
+{
+ "id": "18-burj-to-space",
+ "title": "Khala tak kitne Burj Khalifa lagenge? 🏙️🚀",
+ "caption": [
+  "خلا تک پہنچنے کے لیے 121 برج خلیفہ ایک دوسرے پر رکھنے پڑیں گے!",
+  "آپ سب سے اوپر والے پر جائیں گے؟ 😂👇"
+ ],
+ "hashtags": "#burjkhalifa #space #dubai #urdufacts #kyahogaagar",
+ "key": [
+  "برج",
+  "خلیفہ",
+  "گیارہ",
+  "ایورسٹ",
+  "ایک",
+  "سو",
+  "اکیس",
+  "خلا",
+  "آٹھ",
+  "سو"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Burj_Khalifa",
+  "https://en.wikipedia.org/wiki/K%C3%A1rm%C3%A1n_line",
+  "https://en.wikipedia.org/wiki/Mount_Everest"
+ ],
+ "scenes": [
+  {
+   "text": "خلا تک پہنچنے کے لیے، کتنے برج خلیفہ چاہئیں؟",
+   "type": "hero",
+   "obj": "burj_khalifa",
+   "env": "sunset",
+   "motion": "grow"
+  },
+  {
+   "text": "ایک برج خلیفہ آٹھ سو اٹھائیس میٹر اونچا ہے۔ یہ دنیا کی سب سے اونچی عمارت ہے!",
+   "type": "compare",
+   "items": [
+    {
+     "obj": "minar_e_pakistan",
+     "label": "70 m"
+    },
+    {
+     "obj": "eiffel_tower",
+     "label": "330 m"
+    },
+    {
+     "obj": "burj_khalifa",
+     "label": "828 m"
+    }
+   ]
+  },
+  {
+   "text": "ماؤنٹ ایورسٹ سے اوپر جانے کے لیے، گیارہ برج خلیفہ چاہئیں!",
+   "type": "stack",
+   "obj": "burj_khalifa",
+   "count": 11,
+   "target": "mountain",
+   "label": "8,849 m"
+  },
+  {
+   "text": "اور خلا سو کلومیٹر اوپر شروع ہوتا ہے، یعنی پورے ایک سو اکیس برج خلیفہ!",
+   "type": "zoomout",
+   "obj": "burj_khalifa",
+   "counter": {
+    "from": 0,
+    "to": 121,
+    "unit": "× Burj"
+   }
+  },
+  {
+   "text": "راکٹ یہی فاصلہ، صرف چند منٹ میں طے کر لیتا ہے!",
+   "type": "hero",
+   "obj": "rocket",
+   "env": "day",
+   "motion": "launch"
+  }
+ ]
+}

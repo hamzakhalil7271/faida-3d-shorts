@@ -1,0 +1,74 @@
+{
+ "id": "03-ice-melts",
+ "title": "Agar duniya ki saari barf pighal jaye to? 🧊🌊",
+ "caption": [
+  "دنیا کی ساری برف پگھل جائے تو سمندر تقریباً 70 میٹر اونچا ہو جائے گا۔",
+  "آپ کا شہر بچے گا یا ڈوبے گا؟ کمنٹ کریں 👇"
+ ],
+ "hashtags": "#climate #ice #karachi #kyahogaagar #urdufacts",
+ "key": [
+  "ساری",
+  "برف",
+  "پگھل",
+  "ستر",
+  "میٹر",
+  "کراچی",
+  "مینار",
+  "ہزاروں",
+  "سال"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Sea_level_rise",
+  "https://en.wikipedia.org/wiki/Minar-e-Pakistan"
+ ],
+ "scenes": [
+  {
+   "text": "کیا ہوگا اگر دنیا کی ساری برف پگھل جائے؟",
+   "type": "hero",
+   "obj": "ice_cube",
+   "env": "sunset",
+   "motion": "shrink"
+  },
+  {
+   "text": "سمندر کی سطح، تقریباً ستر میٹر اوپر آ جائے گی۔ یعنی مینارِ پاکستان جتنی اونچی!",
+   "type": "compare",
+   "items": [
+    {
+     "obj": "person",
+     "label": "1.7 m"
+    },
+    {
+     "obj": "house",
+     "label": "7 m"
+    },
+    {
+     "obj": "minar_e_pakistan",
+     "label": "70 m"
+    }
+   ]
+  },
+  {
+   "text": "کراچی، ممبئی اور نیویارک جیسے شہر، پانی کے نیچے چلے جائیں گے!",
+   "type": "city",
+   "effect": "flood",
+   "counter": {
+    "from": 0,
+    "to": 70,
+    "unit": "m"
+   }
+  },
+  {
+   "text": "خلا سے دیکھیں تو دنیا کا نقشہ ہی بدل جائے گا۔",
+   "type": "space",
+   "main": "earth",
+   "state": "flooded",
+   "action": "spin"
+  },
+  {
+   "text": "لیکن گھبرائیں نہیں، ساری برف پگھلنے میں ہزاروں سال لگیں گے۔",
+   "type": "ocean",
+   "obj": "ice_cube",
+   "action": "float"
+  }
+ ]
+}

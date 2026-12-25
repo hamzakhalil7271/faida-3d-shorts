@@ -1,0 +1,72 @@
+{
+ "id": "17-krakatoa",
+ "title": "Duniya ki sabse zor dar awaz 🌋🔊",
+ "caption": [
+  "1883 میں ایک آتش فشاں کی آواز 4,800 کلومیٹر دور تک سنی گئی!",
+  "اتنی دور آواز؟ یقین نہیں آتا نا! 👇"
+ ],
+ "hashtags": "#volcano #krakatoa #history #urdufacts #science",
+ "key": [
+  "آواز",
+  "آتش",
+  "فشاں",
+  "کراکاٹوا",
+  "اٹھارہ",
+  "تراسی",
+  "اڑتالیس",
+  "سو",
+  "کلومیٹر",
+  "تیس",
+  "لہریں",
+  "چار",
+  "بار"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa",
+  "https://en.wikipedia.org/wiki/Krakatoa"
+ ],
+ "scenes": [
+  {
+   "text": "یہ تاریخ کی سب سے زوردار آوازوں میں سے ایک تھی!",
+   "type": "hero",
+   "obj": "volcano",
+   "env": "sunset",
+   "motion": "shake"
+  },
+  {
+   "text": "سن اٹھارہ سو تراسی، انڈونیشیا کا آتش فشاں کراکاٹوا، دھماکے سے پھٹ گیا!",
+   "type": "hero",
+   "obj": "volcano",
+   "env": "night",
+   "motion": "shake",
+   "label": "1883"
+  },
+  {
+   "text": "آواز اتنی زوردار تھی، کہ اڑتالیس سو کلومیٹر دور تک سنی گئی!",
+   "type": "zoomout",
+   "obj": "volcano",
+   "counter": {
+    "from": 0,
+    "to": 4800,
+    "unit": "km"
+   }
+  },
+  {
+   "text": "سمندر میں، تیس میٹر تک اونچی لہریں اٹھیں، اور ساحل کے شہر تباہ ہو گئے۔",
+   "type": "city",
+   "effect": "flood",
+   "counter": {
+    "from": 0,
+    "to": 30,
+    "unit": "m"
+   }
+  },
+  {
+   "text": "اور آواز کی لہر نے، پوری زمین کے گرد تین سے زیادہ چکر لگائے!",
+   "type": "space",
+   "main": "earth",
+   "action": "spin",
+   "label": "×3"
+  }
+ ]
+}

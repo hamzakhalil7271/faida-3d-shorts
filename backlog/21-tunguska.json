@@ -1,0 +1,72 @@
+{
+ "id": "21-tunguska",
+ "title": "1908 ka pur asrar dhamaka ☄️🌲",
+ "caption": [
+  "ایک خلائی پتھر نے 8 کروڑ درخت گرا دیے، مگر زمین پر گڑھا تک نہ بنا!",
+  "آپ کے خیال میں یہ کیا تھا؟ کمنٹ کریں 👇"
+ ],
+ "hashtags": "#tunguska #asteroid #mystery #urdufacts #history",
+ "key": [
+  "انیس",
+  "آٹھ",
+  "دھماکہ",
+  "آٹھ",
+  "کروڑ",
+  "درخت",
+  "سائبیریا",
+  "گڑھا",
+  "ہوا",
+  "پچاس"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Tunguska_event"
+ ],
+ "scenes": [
+  {
+   "text": "انیس سو آٹھ میں، ایک دھماکے نے آٹھ کروڑ درخت گرا دیے!",
+   "type": "space",
+   "main": "earth",
+   "second": "asteroid",
+   "action": "collide"
+  },
+  {
+   "text": "یہ روس کے علاقے سائبیریا میں ہوا، جہاں بہت کم لوگ رہتے تھے۔",
+   "type": "hero",
+   "obj": "tree",
+   "env": "snow",
+   "motion": "shake",
+   "count": 9
+  },
+  {
+   "text": "یہ خلائی پتھر، صرف پچاس سے ساٹھ میٹر چوڑا تھا! یعنی مینارِ پاکستان سے بھی چھوٹا۔",
+   "type": "compare",
+   "items": [
+    {
+     "obj": "house",
+     "label": "7 m"
+    },
+    {
+     "obj": "asteroid",
+     "size_m": 55,
+     "label": "55 m"
+    },
+    {
+     "obj": "minar_e_pakistan",
+     "label": "70 m"
+    }
+   ]
+  },
+  {
+   "text": "مگر حیرت کی بات یہ ہے کہ وہاں کوئی گڑھا نہیں ملا! کیونکہ پتھر، ہوا میں ہی پھٹ گیا تھا۔",
+   "type": "hero",
+   "obj": "asteroid",
+   "env": "sunset",
+   "motion": "fly"
+  },
+  {
+   "text": "اگر یہی پتھر کسی بڑے شہر پر پھٹتا، تو پورا شہر مٹ سکتا تھا!",
+   "type": "city",
+   "effect": "meteor"
+  }
+ ]
+}

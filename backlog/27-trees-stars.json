@@ -1,0 +1,74 @@
+{
+ "id": "27-trees-stars",
+ "title": "Darakht zyada hain ya sitare? 🌳⭐",
+ "caption": [
+  "زمین پر درخت ہماری کہکشاں کے ستاروں سے زیادہ ہیں!",
+  "آپ نے آخری بار درخت کب لگایا تھا؟ 🌱👇"
+ ],
+ "hashtags": "#trees #stars #nature #urdufacts #science",
+ "key": [
+  "درخت",
+  "ستارے",
+  "کہکشاں",
+  "چار",
+  "سو",
+  "ارب",
+  "تین",
+  "ہزار",
+  "ارب",
+  "پندرہ"
+ ],
+ "sources": [
+  "https://www.nature.com/articles/nature14967",
+  "https://en.wikipedia.org/wiki/Milky_Way"
+ ],
+ "scenes": [
+  {
+   "text": "زمین پر درخت زیادہ ہیں، یا ہماری کہکشاں میں ستارے؟",
+   "type": "hero",
+   "obj": "tree",
+   "env": "day",
+   "motion": "turn",
+   "count": 9
+  },
+  {
+   "text": "ہماری کہکشاں میں، تقریباً ایک سو سے چار سو ارب ستارے ہیں۔",
+   "type": "space",
+   "main": "sun",
+   "action": "shrink",
+   "label": "100-400 B"
+  },
+  {
+   "text": "مگر زمین پر، تین ہزار ارب درخت ہیں! یعنی ستاروں سے کئی گنا زیادہ۔",
+   "type": "hero",
+   "obj": "tree",
+   "env": "sunset",
+   "motion": "grow",
+   "count": 12,
+   "label": "3,000 B"
+  },
+  {
+   "text": "یعنی ہر انسان کے حصے میں، تقریباً تین سو ستر درخت آتے ہیں!",
+   "type": "compare",
+   "items": [
+    {
+     "obj": "person",
+     "label": "1"
+    },
+    {
+     "obj": "tree",
+     "label": "×370"
+    }
+   ]
+  },
+  {
+   "text": "لیکن ہم ہر سال، پندرہ ارب درخت کاٹ دیتے ہیں۔ اس لیے ایک درخت ضرور لگائیں!",
+   "type": "hero",
+   "obj": "tree",
+   "env": "desert",
+   "motion": "shrink",
+   "count": 12,
+   "label": "-15 B"
+  }
+ ]
+}

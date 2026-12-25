@@ -1,0 +1,76 @@
+{
+ "id": "08-blue-whale",
+ "title": "Duniya ka sabse bara janwar 🐋😱",
+ "caption": [
+  "نیلی وہیل آج تک کا سب سے بڑا جانور ہے، ڈائنوسارز سے بھی بڑا!",
+  "آپ وہیل کو قریب سے دیکھنا چاہیں گے؟ 👇"
+ ],
+ "hashtags": "#bluewhale #animals #ocean #urdufacts #nature",
+ "key": [
+  "وہیل",
+  "سب",
+  "بڑا",
+  "تیس",
+  "میٹر",
+  "بسوں",
+  "پچیس",
+  "ہاتھیوں",
+  "زبان",
+  "ہاتھی",
+  "سانس"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Blue_whale",
+  "https://www.nationalgeographic.com/animals/mammals/facts/blue-whale"
+ ],
+ "scenes": [
+  {
+   "text": "یہ جانور ڈائنوسار سے بھی بڑا ہے، اور آج بھی زندہ ہے!",
+   "type": "dive",
+   "obj": "blue_whale",
+   "from_m": 0,
+   "to_m": 300
+  },
+  {
+   "text": "نیلی وہیل تیس میٹر لمبی ہو سکتی ہے، یعنی تین بسوں جتنی!",
+   "type": "compare",
+   "items": [
+    {
+     "obj": "person",
+     "label": "1.7 m"
+    },
+    {
+     "obj": "bus",
+     "label": "11 m"
+    },
+    {
+     "obj": "blue_whale",
+     "size_m": 30,
+     "label": "30 m"
+    }
+   ]
+  },
+  {
+   "text": "اس کا وزن تقریباً ڈیڑھ سو ٹن ہے، یعنی پچیس ہاتھیوں کے برابر!",
+   "type": "stack",
+   "obj": "elephant",
+   "count": 25,
+   "label": "150 ton"
+  },
+  {
+   "text": "صرف اس کی زبان کا وزن ہی، ایک چھوٹے ہاتھی جتنا ہوتا ہے۔",
+   "type": "hero",
+   "obj": "elephant",
+   "env": "day",
+   "motion": "drop",
+   "label": "~3 ton"
+  },
+  {
+   "text": "اور کمال دیکھیں، اتنا بڑا جانور، صرف ننھے ننھے جھینگے کھا کر زندہ رہتا ہے!",
+   "type": "dive",
+   "obj": "blue_whale",
+   "from_m": 100,
+   "to_m": 500
+  }
+ ]
+}

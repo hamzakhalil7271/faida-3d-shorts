@@ -1,0 +1,86 @@
+{
+ "id": "09-drive-to-moon",
+ "title": "Car se Chand tak kitne din lagenge? 🚗🌕",
+ "caption": [
+  "گاڑی سے چاند تک؟ حساب لگایا تو حیران رہ جائیں گے 🤯",
+  "آپ کے ساتھ اس سفر پر کون جائے گا؟ ٹیگ کریں 😂"
+ ],
+ "hashtags": "#moon #car #space #urdufacts #kyahogaagar",
+ "key": [
+  "گاڑی",
+  "چاند",
+  "تین",
+  "لاکھ",
+  "سو",
+  "چھ",
+  "مہینے",
+  "پیدل",
+  "نو",
+  "سال",
+  "راکٹ",
+  "دن"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Lunar_distance",
+  "https://en.wikipedia.org/wiki/Apollo_11"
+ ],
+ "scenes": [
+  {
+   "text": "اگر چاند تک سڑک بن جائے، تو گاڑی سے کتنے دن لگیں گے؟",
+   "type": "hero",
+   "obj": "car",
+   "env": "sunset",
+   "motion": "fly"
+  },
+  {
+   "text": "چاند ہم سے، تین لاکھ چوراسی ہزار کلومیٹر دور ہے۔",
+   "type": "space",
+   "main": "earth",
+   "second": "moon",
+   "action": "recede",
+   "counter": {
+    "from": 0,
+    "to": 384400,
+    "unit": "km"
+   }
+  },
+  {
+   "text": "سو کی رفتار سے، بغیر رکے چلیں، تو بھی ایک سو ساٹھ دن لگیں گے! یعنی پانچ مہینے سے زیادہ۔",
+   "type": "hero",
+   "obj": "car",
+   "env": "night",
+   "motion": "shake",
+   "counter": {
+    "from": 0,
+    "to": 160,
+    "unit": "days"
+   }
+  },
+  {
+   "text": "اور اگر پیدل نکلیں، تو دن رات چل کر بھی، تقریباً نو سال!",
+   "type": "hero",
+   "obj": "person",
+   "env": "desert",
+   "motion": "walk",
+   "counter": {
+    "from": 0,
+    "to": 9,
+    "unit": "years"
+   }
+  },
+  {
+   "text": "جبکہ اپالو گیارہ کا راکٹ، صرف چار دن میں چاند تک پہنچ گیا تھا!",
+   "type": "hero",
+   "obj": "rocket",
+   "env": "day",
+   "motion": "launch",
+   "label": "Apollo 11"
+  },
+  {
+   "text": "تو بتائیں، آپ گاڑی سے جائیں گے یا راکٹ سے؟",
+   "type": "space",
+   "main": "moon",
+   "action": "spin"
+  }
+ ]
+}

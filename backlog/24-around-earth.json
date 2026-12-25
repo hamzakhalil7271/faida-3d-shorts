@@ -1,0 +1,83 @@
+{
+ "id": "24-around-earth",
+ "title": "Zameen ka chakkar kitni der mein? 🌍🏃",
+ "caption": [
+  "پیدل، گاڑی، خلائی اسٹیشن یا روشنی؟ زمین کا چکر کون کتنی دیر میں لگائے گا؟",
+  "آپ کس کے ساتھ جائیں گے؟ 👇"
+ ],
+ "hashtags": "#earth #travel #urdufacts #science #facts",
+ "key": [
+  "چکر",
+  "چالیس",
+  "ہزار",
+  "پیدل",
+  "گیارہ",
+  "مہینے",
+  "گاڑی",
+  "سترہ",
+  "دن",
+  "نوے",
+  "منٹ",
+  "روشنی",
+  "سیکنڈ"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Earth%27s_circumference",
+  "https://en.wikipedia.org/wiki/International_Space_Station"
+ ],
+ "scenes": [
+  {
+   "text": "پوری زمین کا چکر لگانے میں، کتنا وقت لگے گا؟",
+   "type": "space",
+   "main": "earth",
+   "action": "spin"
+  },
+  {
+   "text": "زمین کا گھیرا، چالیس ہزار کلومیٹر ہے۔ پیدل بغیر رکے چلیں، تو گیارہ مہینے!",
+   "type": "hero",
+   "obj": "person",
+   "env": "desert",
+   "motion": "walk",
+   "counter": {
+    "from": 0,
+    "to": 334,
+    "unit": "days"
+   }
+  },
+  {
+   "text": "گاڑی سے، سو کی رفتار پر، سترہ دن۔",
+   "type": "hero",
+   "obj": "car",
+   "env": "sunset",
+   "motion": "fly",
+   "counter": {
+    "from": 0,
+    "to": 17,
+    "unit": "days"
+   }
+  },
+  {
+   "text": "ہوائی جہاز سے، تقریباً دو دن۔",
+   "type": "hero",
+   "obj": "airplane",
+   "env": "day",
+   "motion": "fly",
+   "label": "~2 days"
+  },
+  {
+   "text": "خلائی اسٹیشن، صرف نوے منٹ میں!",
+   "type": "space",
+   "main": "earth",
+   "second": "rocket",
+   "action": "orbit",
+   "label": "90 min"
+  },
+  {
+   "text": "اور روشنی؟ ایک سیکنڈ میں سات چکر لگا کر واپس بھی آ جائے!",
+   "type": "space",
+   "main": "earth",
+   "action": "fast",
+   "label": "×7"
+  }
+ ]
+}

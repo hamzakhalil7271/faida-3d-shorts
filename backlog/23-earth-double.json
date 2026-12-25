@@ -1,0 +1,65 @@
+{
+ "id": "23-earth-double",
+ "title": "Agar Zameen do guna bari hoti to? 🌍➡️🌏",
+ "caption": [
+  "زمین دو گنا بڑی ہوتی تو آپ کا وزن بھی دو گنا ہوتا!",
+  "کیا آپ اتنی بڑی زمین پر رہنا پسند کریں گے؟ 👇"
+ ],
+ "hashtags": "#earth #gravity #kyahogaagar #urdufacts #science",
+ "key": [
+  "زمین",
+  "دو",
+  "گنا",
+  "بڑی",
+  "وزن",
+  "کشش",
+  "بیس",
+  "پہاڑ",
+  "راکٹ"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Surface_gravity",
+  "https://en.wikipedia.org/wiki/Super-Earth"
+ ],
+ "scenes": [
+  {
+   "text": "کیا ہوتا اگر ہماری زمین، دو گنا بڑی ہوتی؟",
+   "type": "space",
+   "main": "earth",
+   "action": "grow"
+  },
+  {
+   "text": "سب سے پہلے، آپ کا وزن دو گنا ہو جاتا! ساٹھ کلو کا انسان، ایک سو بیس کا محسوس کرتا۔",
+   "type": "hero",
+   "obj": "person",
+   "env": "day",
+   "motion": "turn",
+   "counter": {
+    "from": 60,
+    "to": 120,
+    "unit": "kg"
+   }
+  },
+  {
+   "text": "ہاتھی جیسے بڑے جانوروں کے لیے، چلنا پھرنا بہت مشکل ہو جاتا۔",
+   "type": "hero",
+   "obj": "elephant",
+   "env": "desert",
+   "motion": "walk"
+  },
+  {
+   "text": "پہاڑ اتنے اونچے نہ ہوتے، کیونکہ کشش انہیں نیچے دبا دیتی۔",
+   "type": "hero",
+   "obj": "mountain",
+   "env": "snow",
+   "motion": "shrink"
+  },
+  {
+   "text": "اور خلا میں جانا بھی بے حد مشکل ہوتا، کیونکہ راکٹ کو دو گنا رفتار چاہیے ہوتی!",
+   "type": "hero",
+   "obj": "rocket",
+   "env": "sunset",
+   "motion": "launch"
+  }
+ ]
+}
