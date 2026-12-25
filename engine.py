@@ -241,9 +241,9 @@ def city(s,cam,D,p):
     return up
 # ---------------- 7 zoom out to space
 def zoomout(s,cam,D,p):
-    f=env('day',12); o=make(p.get('obj','person'),f); h=max(v.co.z for v in o.data.vertices); rot=FACE.get(p.get('obj','person'),0); k=min(1.8/h,3.0/width(o,rot)); o.scale=(k,)*3; o.rotation_euler=(0,0,rot); r=RR(6); hb=[house(f,c) for c in((.85,.62,.35),(.75,.75,.7),(.6,.35,.28))]; tb=tree(f)
+    f=env('day',12); o=make(p.get('obj','person'),f); h=max(v.co.z for v in o.data.vertices); rot=FACE.get(p.get('obj','person'),0); zo=p.get('obj','person'); big=zo not in PLANETS and OBJ[zo][1]>60; k=min(15/h,34/width(o,rot)) if big else min(1.8/h,3.0/width(o,rot)); o.scale=(k,)*3; o.rotation_euler=(0,0,rot); o.location.z=-{'volcano':.11,'mountain':.05}.get(zo,0)*h*k; r=RR(6); hb=[house(f,c) for c in((.85,.62,.35),(.75,.75,.7),(.6,.35,.28))]; tb=tree(f)
     for i in range(170):
-        a=r.random()*6.283; d=r.uniform(9,130)**1; q=inst(hb[i%3]) if i%2 else inst(tb); q.scale=(r.uniform(6,8),)*3; q.location=(d*math.cos(a),d*math.sin(a),0); q.rotation_euler=(0,0,r.random()*6)
+        a=r.random()*6.283; d=r.uniform(24,130) if big else r.uniform(9,130); q=inst(hb[i%3]) if i%2 else inst(tb); q.scale=(r.uniform(1.6,2.2) if big else r.uniform(6,8),)*3; q.location=(d*math.cos(a),d*math.sin(a),0); q.rotation_euler=(0,0,r.random()*6)
     for q in hb+[tb]: q.location=(0,0,-999)
     gnd=[x for x in bpy.context.scene.objects if x.name!='cam']; e=earth(); e.scale=(2,)*3; e.location=(0,0,5000-1); at=atmosphere(); at.scale=(2,)*3; at.location=e.location; ti=D*.52; c=p.get('counter') or dict(to=400,unit='km')
     w=bpy.context.scene.world.node_tree; 
@@ -252,7 +252,7 @@ def zoomout(s,cam,D,p):
         for x in gnd: x.hide_render=not A and x.type!='LIGHT'
         e.hide_render=at.hide_render=A; u=t/ti
         if A:
-            H=2.2*(260/2.2)**ease(u); wh=ease((u-.72)/.28); f.set(lerp3((.03,.20,.80),(1,1,1),wh),lerp3((.38,.72,1),(1,1,1),wh),lerp3((.3,.62,.9),(1,1,1),wh),lerp(.0008,.02,wh)); look(cam,(.5,-lerp(4.6,18,ease(u)),H),(0,0,1.0),30)
+            h0=9 if big else 2.2; H=h0*(260/h0)**ease(u); wh=ease((u-.72)/.28); f.set(lerp3((.03,.20,.80),(1,1,1),wh),lerp3((.38,.72,1),(1,1,1),wh),lerp3((.3,.62,.9),(1,1,1),wh),lerp(.0008,.02,wh)); look(cam,(.5,-(lerp(44,30,ease(u)) if big else lerp(4.6,18,ease(u))),H),(0,0,lerp(8,1,ease(u)) if big else 1.0),30)
         else:
             v=(t-ti)/(D-ti); wh=1-ease(v/.25); f.set(lerp3((0,0,.004),(1,1,1),wh),lerp3((0,0,.004),(1,1,1),wh),lerp3((0,0,.004),(1,1,1),wh),2.0*wh); d=lerp(1.55,6.4,ease(v)); e.rotation_euler=(.55,0,2.9+.25*v); e.location=Vector((0,0,5000))-(e.rotation_euler.to_matrix()@Vector((0,0,1))); at.location=e.location; at.rotation_euler=e.rotation_euler; look(cam,(0,-d,5000+.12*d),(0,0,5000),35)
         return counter(c,t/D)
