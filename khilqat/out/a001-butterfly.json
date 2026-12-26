@@ -1,0 +1,82 @@
+{
+ "id": "a001-butterfly",
+ "subject": "butterfly",
+ "title": "Titliyaan apne paon se khane ka zaiqa kaise mehsus karti hain?",
+ "caption": [
+  "Titliyaan apne paon ki madad se khane ka zaiqa mehsus karti hain! Ye keere insaan ke paseene mein maujood namak ki wajah se is par baithte hain.",
+  "Us din log bikhre hue parwanon ki tarah honge. (Surah Al-Qari'ah 101:4)",
+  "Sochein, itni mukammal takhleeq, kis ne banayi? 👇"
+ ],
+ "hashtags": "#khilqat3d #titli #butterfly #quran #3danimation",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Butterfly",
+  "https://en.wikipedia.org/wiki/Monarch_butterfly_migration",
+  "https://quran.com/101:4"
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "src": "12-titli:hook",
+   "tag": "",
+   "ur": "تتلیاں اپنے پاؤں کی مدد سے کھانے کا ذائقہ محسوس کرتی ہیں!",
+   "ro": "Titliyaan apne paon ki madad se khane ka zaiqa mehsus karti hain!"
+  },
+  {
+   "id": "end",
+   "src": "12-titli:end",
+   "tag": "PASEENA AUR NAMAK",
+   "ur": "یہ کیڑے انسان کے پسینے میں موجود نمک کی وجہ سے اس پر بیٹھتے ہیں۔",
+   "ro": "Ye keere insaan ke paseene mein maujood namak ki wajah se is par baithte hain."
+  },
+  {
+   "id": "build",
+   "src": "12-titli:build",
+   "tag": "SOORAJ KA RASTA",
+   "ur": "تتلیاں سفر کے دوران صحیح سمت معلوم کرنے کے لیے سورج کا استعمال کرتی ہیں۔",
+   "ro": "Titliyaan safar ke dauran sahi simt maloom karne ke liye sooraj ka istemal karti hain."
+  },
+  {
+   "id": "soup",
+   "src": "12-titli:soup",
+   "tag": "KHAS GOOND",
+   "ur": "تتلی کے انڈے ایک خاص گوند کی مدد سے پتے پر مضبوطی سے چپک جاتے ہیں۔",
+   "ro": "Titli ke ande ek khas goond ki madad se patte par mazbootey se chipak jaate hain."
+  },
+  {
+   "id": "emerge",
+   "src": "12-titli:emerge",
+   "tag": "27 DEGREES",
+   "ur": "تتلی اس وقت تک نہیں اڑ سکتی جب تک درجہ حرارت ستائیس درجے نہ ہو۔",
+   "ro": "Titli is waqt tak nahi ud sakti jab tak darja haraarat sataees darje na ho."
+  },
+  {
+   "id": "ayat",
+   "src": "12-titli:ayat",
+   "ur": "قرآن میں ہے، کہ قیامت کے دن لوگ، بکھرے ہوئے پروانوں کی طرح ہوں گے۔",
+   "ro": "Quran mein hai, ke qayamat ke din log, bikhre hue parwanon ki tarah hon ge."
+  },
+  {
+   "id": "end2",
+   "src": "12-titli:hook",
+   "tag": "",
+   "ur": "سوچیں، اتنی مکمل تخلیق، کس نے بنائی؟",
+   "ro": "Sochein, itni mukammal takhleeq, kis ne banayi?"
+  }
+ ],
+ "key": [
+  "titliyaan",
+  "paon",
+  "zaiqa",
+  "sooraj",
+  "ande",
+  "goond",
+  "aqsaam",
+  "taangein",
+  "allah",
+  "quran",
+  "kis"
+ ],
+ "buzz": 0,
+ "flip": 1,
+ "by": "gemini"
+}
