@@ -1,0 +1,80 @@
+{
+ "id": "a002-eye",
+ "subject": "eye",
+ "title": "Insaani aankh ke parde par das mukhtalif tahein hoti hain.",
+ "caption": [
+  "Insaani aankh ke parde par das mukhtalif tahein hoti hain. Aankh ke andar tawanaai ki zaroorat dimaagh se bhi zyada hai.",
+  "Kya Hum ne insaan ko do aankhein nahi di? (Surah Al-Balad 90:8)",
+  "Sochein, ye saara kamaal, khud bakhud kaise ho sakta hai? 👇"
+ ],
+ "hashtags": "#khilqat3d #aankh #eye #quran #3danimation",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Retina",
+  "https://en.wikipedia.org/wiki/Visual_perception",
+  "https://quran.com/90:8"
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "src": "07-aankh:hook",
+   "tag": "",
+   "ur": "انسانی آنکھ کے پردے پر دس مختلف تہیں ہوتی ہیں۔",
+   "ro": "Insaani aankh ke parde par das mukhtalif tahein hoti hain."
+  },
+  {
+   "id": "ray",
+   "src": "07-aankh:ray",
+   "tag": "TAWANAII",
+   "ur": "آنکھ کے اندر توانائی کی ضرورت دماغ سے بھی زیادہ ہے۔",
+   "ro": "Aankh ke andar tawanaai ki zaroorat dimaagh se bhi zyada hai."
+  },
+  {
+   "id": "end",
+   "src": "07-aankh:end",
+   "tag": "4 HAFTE",
+   "ur": "آنکھ کا پردہ پیدائش کے چوتھے ہفتے سے بننا شروع ہوتا ہے۔",
+   "ro": "Aankh ka parda paidaish ke chauthe hafte se banna shuru hota hai."
+  },
+  {
+   "id": "brain",
+   "src": "07-aankh:brain",
+   "tag": "DIMAGH",
+   "ur": "آپ کی آنکھ کا پردہ دماغ کے ٹشو سے بنا ہوتا ہے۔",
+   "ro": "Aap ki aankh ka parda dimaagh ke tissue se bana hota hai."
+  },
+  {
+   "id": "blind",
+   "src": "07-aankh:blind",
+   "tag": "ROSHNI",
+   "ur": "آنکھ کے پردے کی تہہ روشنی کو اندر پھیلنے سے روکتی ہے۔",
+   "ro": "Aankh ke parde ki teh roshni ko andar phailne se rokti hai."
+  },
+  {
+   "id": "ayat",
+   "src": "07-aankh:ayat",
+   "ur": "اللہ قرآن میں پوچھتا ہے، کیا ہم نے انسان کو، دو آنکھیں نہیں دیں؟",
+   "ro": "Allah Quran mein poochta hai, kya Hum ne insaan ko, do aankhein nahi deen?"
+  },
+  {
+   "id": "end2",
+   "src": "07-aankh:hook",
+   "tag": "",
+   "ur": "سوچیں، یہ سارا کمال، خود بخود کیسے ہو سکتا ہے؟",
+   "ro": "Sochein, ye saara kamaal, khud bakhud kaise ho sakta hai?"
+  }
+ ],
+ "key": [
+  "retina",
+  "dimagh",
+  "tawanaai",
+  "rod",
+  "cone",
+  "roshni",
+  "allah",
+  "quran",
+  "kis"
+ ],
+ "buzz": 0,
+ "flip": 0,
+ "by": "gemini"
+}
