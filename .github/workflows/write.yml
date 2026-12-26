@@ -1,0 +1,25 @@
+name: Write new episodes
+on:
+  workflow_dispatch:
+    inputs:
+      count: {description: 'How many new episodes', required: false, default: '2'}
+permissions: {contents: write}
+concurrency: {group: write-episodes, cancel-in-progress: false}
+env: {PYTHONUNBUFFERED: '1'}
+jobs:
+  write:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: Write
+        env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', COUNT: '${{ inputs.count }}'}
+        run: python writer.py "$COUNT"
+      - name: Validate
+        run: python validate.py
+      - name: Save
+        run: |
+          git config user.name facts-bot; git config user.email facts-bot@users.noreply.github.com
+          git add backlog; git diff --cached --quiet || { git commit -qm "New episodes"; for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done; exit 1; }
