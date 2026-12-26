@@ -1,0 +1,80 @@
+{
+ "id": "a002-elephant",
+ "subject": "elephant",
+ "title": "Kya aap jaante hain ke barey haathi ki damaaghi taaqat kitni hai?",
+ "caption": [
+  "Kya aap jaante hain ke barey haathi ki damaaghi taaqat kitni hai? Is ki soond mein dedh laakh patthey hote hain.",
+  "Kya aap ne nahi dekha ke aap ke Rab ne haathi walon ke saath kya kiya? (Surah Al-Fil 105:1-5)",
+  "Sochein, ye saara kamaal, khud bakhud kaise ho sakta hai? 👇"
+ ],
+ "hashtags": "#khilqat3d #haathi #elephant #quran #3danimation",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Asian_elephant",
+  "https://en.wikipedia.org/wiki/Elephant",
+  "https://quran.com/105:1-5"
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "src": "11-haathi:hook",
+   "tag": "",
+   "ur": "کیا آپ جانتے ہیں کہ بڑے ہاتھی کی دماغی طاقت کتنی ہے؟",
+   "ro": "Kya aap jaante hain ke barey haathi ki damaaghi taaqat kitni hai?"
+  },
+  {
+   "id": "water",
+   "src": "11-haathi:water",
+   "tag": "150000",
+   "ur": "اس کی سونڈ میں ڈیڑھ لاکھ پٹھے ہوتے ہیں۔",
+   "ro": "Is ki soond mein dedh laakh patthey hote hain."
+  },
+  {
+   "id": "drink",
+   "src": "11-haathi:drink",
+   "tag": "8.5 L",
+   "ur": "یہ اپنی سونڈ سے آٹھ اشاریہ پانچ لیٹر پانی سنبھال سکتا ہے۔",
+   "ro": "Yeh apni soond se aath ashariyah paanch liter paani sambhaal sakta hai."
+  },
+  {
+   "id": "end",
+   "src": "11-haathi:end",
+   "tag": "6 GHANTE",
+   "ur": "یہ جانور پانی میں گھنٹوں تک تیر سکتے ہیں۔",
+   "ro": "Yeh jaanwar paani mein ghanton tak tair sakte hain."
+  },
+  {
+   "id": "rumble",
+   "src": "11-haathi:rumble",
+   "tag": "DOOR",
+   "ur": "زمین پر ان کی آوازیں دور دور تک سفر کرتی ہیں۔",
+   "ro": "Zameen par in ki aawazein door door tak safar karti hain."
+  },
+  {
+   "id": "ayat",
+   "src": "11-haathi:ayat",
+   "ur": "قرآن میں ہاتھی والوں کا قصہ ہے۔ اتنا بڑا لشکر، اور اللہ نے پرندوں کے جھنڈ بھیج کر، اسے تباہ کر دیا۔",
+   "ro": "Quran mein haathi walon ka qissa hai. Itna bara lashkar, aur Allah ne parindon ke jhund bhej kar, use tabaah kar diya."
+  },
+  {
+   "id": "end2",
+   "src": "11-haathi:hook",
+   "tag": "",
+   "ur": "سوچیں، یہ سارا کمال، خود بخود کیسے ہو سکتا ہے؟",
+   "ro": "Sochein, ye saara kamaal, khud bakhud kaise ho sakta hai?"
+  }
+ ],
+ "key": [
+  "soond",
+  "paani",
+  "aawaz",
+  "jild",
+  "tairna",
+  "damaag",
+  "allah",
+  "quran",
+  "kis"
+ ],
+ "buzz": 0,
+ "flip": 0,
+ "by": "gemini"
+}
