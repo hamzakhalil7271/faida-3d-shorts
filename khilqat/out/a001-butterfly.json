@@ -1,7 +1,7 @@
 {
  "id": "a001-butterfly",
  "subject": "butterfly",
- "title": "Titliyaan apne paon se khane ka zaiqa kaise mehsus karti hain?",
+ "title": "Titliyaan apne paon ki madad se khane ka zaiqa mehsus karti hain!",
  "caption": [
   "Titliyaan apne paon ki madad se khane ka zaiqa mehsus karti hain! Ye keere insaan ke paseene mein maujood namak ki wajah se is par baithte hain.",
   "Us din log bikhre hue parwanon ki tarah honge. (Surah Al-Qari'ah 101:4)",
@@ -41,13 +41,6 @@
    "tag": "KHAS GOOND",
    "ur": "تتلی کے انڈے ایک خاص گوند کی مدد سے پتے پر مضبوطی سے چپک جاتے ہیں۔",
    "ro": "Titli ke ande ek khas goond ki madad se patte par mazbootey se chipak jaate hain."
-  },
-  {
-   "id": "emerge",
-   "src": "12-titli:emerge",
-   "tag": "27 DEGREES",
-   "ur": "تتلی اس وقت تک نہیں اڑ سکتی جب تک درجہ حرارت ستائیس درجے نہ ہو۔",
-   "ro": "Titli is waqt tak nahi ud sakti jab tak darja haraarat sataees darje na ho."
   },
   {
    "id": "ayat",

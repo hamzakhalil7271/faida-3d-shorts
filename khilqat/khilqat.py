@@ -22,7 +22,7 @@ def clean(a,b):
     a=''.join(c for c in unicodedata.normalize('NFKC',a) if c=='\u200c' or unicodedata.category(c)!='Cf').translate(MARK)
     b=''.join(c for c in unicodedata.normalize('NFKD',b.replace('’',"'").replace('‘',"'").replace('۔','.').replace('،',',').replace('؟','?')) if unicodedata.category(c) not in('Cf','Mn'))
     return a.strip('\u200c'),b
-def line(x):
+def line(x,hook=False):
     """word pairs [["یہ","ye"],...] -> ur, ro with the same number of words; returns None when unusable"""
     u,r=[],[]
     for p in x.get('words') or []:
@@ -35,6 +35,7 @@ def line(x):
     u,r=' '.join(u),' '.join(r); r=r[:1].upper()+r[1:]
     if not UR.match(u) or re.search(r'[\u0660-\u0669\u06F0-\u06F9]',u) or not RO.match(r): return print('  bad letters:',r,'|',ascii(''.join(sorted({c for c in u if not UR.match(c)}|{c for c in r if not RO.match(c)}))),'|',u)
     if not 5<=len(r.split())<=22: return print('  bad length:',r)
+    if hook and re.search(r'[?؟]',u+r): return print('  hook is a question:',r)
     if re.search(r'\b(allah|quran|khuda|rab|islam|surah|hadees|nabi)\b',r.lower()): return print('  religion:',r)
     return dict(ur=u,ro=r)
 def proven(q,src):
@@ -72,19 +73,20 @@ def write(s,out):
         E=obj(ask(f'''Write lines for a 25 second 3D short in simple, natural, spoken Pakistani Urdu about: {s}. Viewers should be amazed by TRUE facts.
 Use ONLY facts stated in the SOURCE TEXT, no exaggeration. Do not repeat these facts, already used: {json.dumps(used[-60:])}
 Nothing about religion, God, evolution, sex, killing, hunting, disease or medicine.
-Give 3 different "hooks" (the most surprising facts, each one short full exclamation of 7-14 words that names the subject) and 6 different "facts" (each one full simple sentence of 8-18 words, one fact only).
+Give 3 different "hooks" (the most surprising facts, each one short full exclamation of 7-14 words that names the subject; a statement, never a question) and 6 different "facts" (each one full simple sentence of 8-18 words, one fact only).
+Every line must be clear and not misleading when heard alone: say whose temperature, size, age, speed and so on is meant.
 "words" is the line as a list of pairs, one pair for every single Urdu word: [Urdu script word, the same word in Roman Urdu]. Keep commas and the final mark attached to the word in both. Numbers are written as words, never digits. No English letters in the Urdu half.
 Each fact has "shot": the picture that fits it, one of {json.dumps(k['shots'])}. Use every picture at least once.
 "tag": text on screen for that fact, 3-20 characters, capital Roman Urdu or number, such as "12 GHANTE", or "".
 "quote": the exact English words copied from the SOURCE TEXT (6-25 words) that prove the line.
-"title": Roman Urdu, curiosity, 15-70 characters, about the first hook. "key": 6-12 important Roman Urdu words.
-JSON example: {{"title":"Oont ke kohaan mein paani nahi hota!","hooks":[{{"words":[["اونٹ","Oont"],["اپنے","apne"],["کوہان","kohaan"],["میں","mein"],["پانی","paani"],["نہیں","nahi"],["رکھتا!","rakhta!"]],"quote":"..."}}],"facts":[{{"words":[["اس","Is"],["میں","mein"],["چربی","charbi"],["ہوتی","hoti"],["ہے۔","hai."]],"shot":"fat","tag":"CHARBI","quote":"..."}}],"key":["kohaan","charbi"]}}
+"key": 6-12 important Roman Urdu words.
+JSON example: {{"hooks":[{{"words":[["اونٹ","Oont"],["اپنے","apne"],["کوہان","kohaan"],["میں","mein"],["پانی","paani"],["نہیں","nahi"],["رکھتا!","rakhta!"]],"quote":"..."}}],"facts":[{{"words":[["اس","Is"],["میں","mein"],["چربی","charbi"],["ہوتی","hoti"],["ہے۔","hai."]],"shot":"fat","tag":"CHARBI","quote":"..."}}],"key":["kohaan","charbi"]}}
 SOURCE TEXT:
 {text}''',.8))
         L={}
         for kind in('hooks','facts'):
             for n,x in enumerate(E.get(kind) or []):
-                l=line(x) if isinstance(x,dict) else None
+                l=line(x,kind=='hooks') if isinstance(x,dict) else None
                 if not l: continue
                 pr=proven(str(x.get('quote','')),nt)
                 if not pr: print('  no proof:',l['ro'],'|',x.get('quote')); continue
@@ -92,10 +94,11 @@ SOURCE TEXT:
                 t=str(x.get('tag') or '').upper(); L[kind[0]+str(n+1)]=dict(l,shot=x.get('shot'),tag=t if re.fullmatch(r'[A-Z0-9 +%.,/-]{3,20}',t) else '',quote=pr)
         if not any(a[0]=='h' for a in L) or sum(a[0]=='f' for a in L)<3: print(tr,s,'too few usable lines',list(L)); continue
         V=obj(ask(f'''You are a strict fact checker and native Urdu editor. Judge every line by itself.
-ok=true only if: the English proof fully supports the Urdu line with no exaggeration or wrong number; ur and ro say the same; the Urdu is correct, natural and easy to understand; the tag (if any) is true; it does not repeat one of these: {json.dumps(used[-60:])}.
+ok=true only if: the English proof fully supports the Urdu line with no exaggeration or wrong number; ur and ro say the same; the Urdu is correct, natural and easy to understand; the tag (if any) is true; it does not repeat one of these, also not in other words: {json.dumps(used[-60:])}.
+ok=false also when a listener who does not know the source would misunderstand the line (for example body temperature that sounds like the weather), or when the "picture" shown with it clearly contradicts the words.
 Return JSON with one entry for EVERY id, no id left out: {{"lines":[{{"id":"h1","ok":true,"score":1-10,"problem":""}}]}}. score = how surprising and well said.
 IDS: {json.dumps(list(L))}
-LINES: {json.dumps({a:dict(ur=x['ur'],ro=x['ro'],tag=x['tag'],proof=x['quote']) for a,x in L.items()},ensure_ascii=False)}''',0))
+LINES: {json.dumps({a:dict(ur=x['ur'],ro=x['ro'],tag=x['tag'],picture=k['shots'].get(x['shot'],''),proof=x['quote']) for a,x in L.items()},ensure_ascii=False)}''',0))
         good={}
         for v in V.get('lines') or []:
             if not isinstance(v,dict) or v.get('id') not in L: continue
@@ -111,7 +114,7 @@ LINES: {json.dumps({a:dict(ur=x['ur'],ro=x['ro'],tag=x['tag'],proof=x['quote']) 
             seen.add(x['shot']); F.append(x)
         F=F[:4]
         if not H_ or len(F)<3: print(tr,s,'too few checked lines',good); continue
-        hk=L[H_[0]]; T=str(E.get('title') or ''); T=T if H_[0]=='h1' and re.fullmatch(r"[A-Za-z0-9',.!?%\s-]{12,75}",T) else hk['ro'][:90]
+        hk=L[H_[0]]; T=hk['ro']
         E=dict(title=T,caption=hk['ro']+' '+F[0]['ro'],hook=hk,facts=F,end=dict(zip(('ur','ro'),ENDS[len(out)%len(ENDS)])),key=E.get('key') if isinstance(E.get('key'),list) else [])
         n=1+max([int(o['id'][1:4]) for o in out] or [0]); B=k['base']; c=lambda x:{'ur':' '.join(x['ur'].split()),'ro':' '.join(x['ro'].split())}
         sc=[dict(id='hook',src=B+':hook',tag='',**c(E['hook']))]+[dict(id=x['shot'],src=B+':'+x['shot'],tag=x.get('tag',''),**c(x)) for x in E['facts']]+[dict(id='ayat',src=B+':ayat',**k['ayat']),dict(id='end',src=B+':end',tag='',**c(E['end']))]
