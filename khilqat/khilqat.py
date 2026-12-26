@@ -4,24 +4,34 @@ import glob,json,os,random,re,sys,urllib.parse
 R=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(R,'..'))
 from writer import ask,http,wiki,norm,KEY
 K=json.load(open(R+'/kits.json',encoding='utf-8')); REPO='https://api.github.com/repos/hamzakhalil7271/khilqat-3d-shorts/contents/'; H={'Authorization':'Bearer '+os.environ['GH_TOKEN']} if os.environ.get('GH_TOKEN') else {}
-UR=re.compile(r'^[\u0600-\u06FF\s،۔؟!]+$'); RO=re.compile(r"^[A-Za-z',.!?\s-]+$")
-def check(E,k):
-    b=[]; S=E.get('facts') or []
-    if not 3<=len(S)<=4: b.append('facts must have 3 or 4 entries')
-    if len({s.get('shot') for s in S})!=len(S): b.append('every fact needs a different shot')
-    for n,s in [('hook',E.get('hook') or {}),('end',E.get('end') or {})]+[(f'fact {i+1}',s) for i,s in enumerate(S)]:
-        u,r=str(s.get('ur','')),str(s.get('ro',''))
-        if not UR.match(u) or re.search(r'[\u0660-\u0669\u06F0-\u06F9]',u): b.append(n+': ur must be Urdu script only, numbers as words, no digits')
-        if not RO.match(r): b.append(n+': ro must be plain latin letters only, numbers as words')
-        if len(u.split())!=len(r.split()): b.append(f'{n}: ur has {len(u.split())} words but ro has {len(r.split())}; they must match word by word')
-        if not 5<=len(r.split())<=24: b.append(n+': use 5 to 24 words')
-        if n[0]=='f' and s.get('shot') not in k['shots']: b.append(n+': unknown shot')
-        if n[0]=='f' and not re.match(r'^[A-Z0-9 +%.,/-]{0,20}$',str(s.get('tag',''))): b.append(n+': tag max 20 characters, capital latin letters and digits')
-    if not str((E.get('end') or {}).get('ro','')).startswith('Sochein,'): b.append('end must start with "Sochein," / "سوچیں،"')
-    if not 12<=len(str(E.get('title','')))<=80 or not re.match(r"^[A-Za-z0-9',.!?%\s-]+$",str(E.get('title',''))): b.append('title 12-80 characters, Roman Urdu')
-    if not 30<=len(str(E.get('caption','')))<=220 or re.search(r'[\u0600-\u06FF]',str(E.get('caption',''))): b.append('caption 30-220 characters, Roman Urdu')
-    if not isinstance(E.get('key'),list): b.append('key must be a list')
-    return b
+UR=re.compile(r'^[\u0600-\u06FF\s،۔؟!\u200c]+$'); RO=re.compile(r"^[A-Za-z',.!?\s-]+$")
+ENDS=[('سوچیں، اتنی مکمل تخلیق، کس نے بنائی؟','Sochein, itni mukammal takhleeq, kis ne banayi?'),('سوچیں، یہ سارا کمال، خود بخود کیسے ہو سکتا ہے؟','Sochein, ye saara kamaal, khud bakhud kaise ho sakta hai?'),('سوچیں، اس باریک کاریگری کے پیچھے، کون ہے؟','Sochein, is bareek kaarigari ke peechhe, kaun hai?'),('سوچیں، کیا آپ نے پہلے کبھی، اس پر غور کیا تھا؟','Sochein, kya aap ne pehle kabhi, is par ghaur kiya tha?'),('سوچیں، یہ سب، کس کی قدرت ہے؟','Sochein, ye sab, kis ki qudrat hai?')]
+def line(x):
+    """word pairs [["یہ","ye"],...] -> ur, ro with the same number of words; returns None when unusable"""
+    u,r=[],[]
+    for p in x.get('words') or []:
+        if isinstance(p,dict): p=[p.get('ur'),p.get('ro')]
+        a,b=(' '.join(str(q).split()) for q in p[:2])
+        if not a or not b or b in ',.!?': continue
+        if len(a.split())!=len(b.split()): a=a.replace(' ','\u200c'); b=b.replace(' ','-')
+        u.append(a); r.append(b)
+    u,r=' '.join(u),' '.join(r); r=r[:1].upper()+r[1:]
+    if not UR.match(u) or re.search(r'[\u0660-\u0669\u06F0-\u06F9]',u) or not RO.match(r): return print('  bad letters:',r)
+    if not 5<=len(r.split())<=22: return print('  bad length:',r)
+    if re.search(r'\b(allah|quran|khuda|rab|islam|surah|hadees|nabi)\b',r.lower()): return print('  religion:',r)
+    return dict(ur=u,ro=r)
+def proven(q,src):
+    """returns the real source words behind the quote (small slips allowed, numbers must match), or None"""
+    q=norm(q).split(); n=len(q); W=src[1]
+    if n<4: return None
+    Q=set(q); w=n+3; best=(0,0)
+    for a in range(max(1,len(W)-n+1)):
+        if W[a] in Q: best=max(best,(len(Q&set(W[a:a+w])),a))
+    c,a=best; P=W[max(0,a-12):a+w+12]
+    return ' '.join(P) if c>=.8*len(Q) and all(x in P for x in Q if x.isdigit()) else None
+def obj(x,key='lines'):
+    while isinstance(x,list) and len(x)==1 and isinstance(x[0],(dict,list)): x=x[0]
+    return x if isinstance(x,dict) else {key:x}
 def main():
     ls=lambda p:[x['name'] for x in http(REPO+p,h=H)]
     top=set(ls('topics')); ready={x[:-5] for x in ls('ready') if x.endswith('.json')}; out=[json.load(open(f,encoding='utf-8')) for f in sorted(glob.glob(R+'/out/*.json'))]; ids={o['id'] for o in out}
@@ -35,43 +45,56 @@ def main():
         except (KeyError,TypeError,AttributeError,ValueError,OSError) as x: print('failed',s,repr(x))
         except SystemExit as x: print(x); break
         if ok: break
-    if not ok and left<6: sys.exit('Khilqat 3D: stock is low and no new script could be written')
+    if not ok and left<10: sys.exit('Khilqat 3D: stock is low and no new script could be written')
 def write(s,out):
     k=K[s]; src=[w for w in (wiki(t) for t in random.sample(k['wiki'],min(2,len(k['wiki'])))) if w]
     if not src: return print('no source',s)
-    text='\n\n'.join(f'### {t}\n{x}' for t,x in src); used=k['used']+[x['ro'] for o in out if o['subject']==s for x in o['scenes'] if x['id'] not in('ayat','end')]; errs=''
-    ex=json.load(open(R+'/example.json',encoding='utf-8'))
-    for tr in range(4):
-        E=ask(f'''Write one script for a 25 second 3D short in simple spoken Pakistani Urdu about: {s}. It shows the wonders of creation with surprising TRUE facts.
-Use ONLY facts stated in the SOURCE TEXT. Do not repeat these facts, already used: {json.dumps(used)}
-Do not write anything about religion, Allah, Quran or evolution: a verse is added later by the owner. Nothing about sex, killing, hunting, disease advice or medicine.
-Every line comes twice: "ur" (Urdu script, no digits, no English letters, numbers as words) and "ro" (the same words in Roman Urdu). ur and ro must have exactly the same number of space-separated words in the same order; write joined words the same way in both.
-hook: the most surprising fact, one short exclamation, 6-14 words. facts: 3 or 4 short sentences, 7-20 words each, natural flow. end: a short thoughtful question that starts with "Sochein," ("سوچیں،") and wonders at how perfectly this was made.
-Every fact picks one shot that fits what is said, each shot once: {json.dumps(k['shots'])}
-tag: text on screen for that fact, max 20 characters, capital Roman Urdu or a number such as "12 GHANTE", or "".
-title: Roman Urdu, curiosity, 12-80 characters. caption: one Roman Urdu sentence with the best fact. key: 6-12 important Roman Urdu words from ro, lower case.
-Example of a perfect answer (another subject): {json.dumps(ex,ensure_ascii=False)}
-{errs}
-Return one JSON object with title, caption, hook, facts, end, key.
+    text='\n\n'.join(f'### {t}\n{x}' for t,x in src); nt=(0,norm(text).split()); used=k['used']+[x['ro'] for o in out if o['subject']==s for x in o['scenes'] if x['id'] not in('ayat','end')]
+    for tr in range(3):
+        E=obj(ask(f'''Write lines for a 25 second 3D short in simple, natural, spoken Pakistani Urdu about: {s}. Viewers should be amazed by TRUE facts.
+Use ONLY facts stated in the SOURCE TEXT, no exaggeration. Do not repeat these facts, already used: {json.dumps(used[-60:])}
+Nothing about religion, God, evolution, sex, killing, hunting, disease or medicine.
+Give 3 different "hooks" (the most surprising facts, each one short full exclamation of 7-14 words that names the subject) and 6 different "facts" (each one full simple sentence of 8-18 words, one fact only).
+"words" is the line as a list of pairs, one pair for every single Urdu word: [Urdu script word, the same word in Roman Urdu]. Keep commas and the final mark attached to the word in both. Numbers are written as words, never digits. No English letters in the Urdu half.
+Each fact has "shot": the picture that fits it, one of {json.dumps(k['shots'])}. Use every picture at least once.
+"tag": text on screen for that fact, 3-20 characters, capital Roman Urdu or number, such as "12 GHANTE", or "".
+"quote": the exact English words copied from the SOURCE TEXT (6-25 words) that prove the line.
+"title": Roman Urdu, curiosity, 15-70 characters, about the first hook. "key": 6-12 important Roman Urdu words.
+JSON example: {{"title":"Oont ke kohaan mein paani nahi hota!","hooks":[{{"words":[["اونٹ","Oont"],["اپنے","apne"],["کوہان","kohaan"],["میں","mein"],["پانی","paani"],["نہیں","nahi"],["رکھتا!","rakhta!"]],"quote":"..."}}],"facts":[{{"words":[["اس","Is"],["میں","mein"],["چربی","charbi"],["ہوتی","hoti"],["ہے۔","hai."]],"shot":"fat","tag":"CHARBI","quote":"..."}}],"key":["kohaan","charbi"]}}
 SOURCE TEXT:
-{text}''',.8)
-        b=check(E,k)
-        if b: errs='Fix these problems of your last try: '+'; '.join(b)+'\nYour last try: '+json.dumps(E,ensure_ascii=False); print(tr,s,b); continue
-        L=[dict(line=n,**x) for n,x in [('hook',E['hook'])]+[(f'fact{i+1}',x) for i,x in enumerate(E['facts'])]+[('title',dict(ro=E['title'])),('caption',dict(ro=E['caption']))]]
-        V=ask(f'''You are a strict fact checker and Urdu editor. For every line decide if the claim is fully supported by the SOURCE TEXT with no exaggeration, and if ur and ro say the same. The tag must be true as well. Mark ok=false for anything about religion, for a line that repeats one of these: {json.dumps(used)}, and for a picture ("shot") that contradicts the words.
-JSON: {{"lines":[{{"line":"hook","ok":true,"quote":"exact words copied from the source that prove it","problem":""}}],"urdu_score":1-10,"hook_score":1-10,"end_ok":true,"urdu_problem":""}}
-SHOTS: {json.dumps(k['shots'])}
-SCRIPT: {json.dumps(L,ensure_ascii=False)}
-END QUESTION: {json.dumps(E['end'],ensure_ascii=False)}
-SOURCE TEXT:
-{text}''',0)
-        nt=norm(text); vs={v.get('line'):v for v in V.get('lines',[])}; b=[]
-        for l in L:
-            v=vs.get(l['line']) or {}; q=norm(str(v.get('quote','')))
-            if not v.get('ok'): b.append(f"{l['line']}: {v.get('problem') or 'not checked'}")
-            elif not(len(q)>12 and q in nt): b.append(f"{l['line']}: no exact proof in the source")
-        if min(V.get('urdu_score',0),V.get('hook_score',0))<8 or not V.get('end_ok'): b.append(f"Urdu {V.get('urdu_score')} hook {V.get('hook_score')} end {V.get('end_ok')}: {V.get('urdu_problem')}")
-        if b: errs='Fix these problems of your last try: '+'; '.join(b)+'\nYour last try: '+json.dumps(E,ensure_ascii=False); print(tr,s,b); continue
+{text}''',.8))
+        L={}
+        for kind in('hooks','facts'):
+            for n,x in enumerate(E.get(kind) or []):
+                l=line(x) if isinstance(x,dict) else None
+                if not l: continue
+                pr=proven(str(x.get('quote','')),nt)
+                if not pr: print('  no proof:',l['ro'],'|',x.get('quote')); continue
+                if kind=='facts' and x.get('shot') not in k['shots']: continue
+                t=str(x.get('tag') or '').upper(); L[kind[0]+str(n+1)]=dict(l,shot=x.get('shot'),tag=t if re.fullmatch(r'[A-Z0-9 +%.,/-]{3,20}',t) else '',quote=pr)
+        if not any(a[0]=='h' for a in L) or sum(a[0]=='f' for a in L)<3: print(tr,s,'too few usable lines',list(L)); continue
+        V=obj(ask(f'''You are a strict fact checker and native Urdu editor. Judge every line by itself.
+ok=true only if: the English proof fully supports the Urdu line with no exaggeration or wrong number; ur and ro say the same; the Urdu is correct, natural and easy to understand; the tag (if any) is true; it does not repeat one of these: {json.dumps(used[-60:])}.
+Return JSON with one entry for EVERY id, no id left out: {{"lines":[{{"id":"h1","ok":true,"score":1-10,"problem":""}}]}}. score = how surprising and well said.
+IDS: {json.dumps(list(L))}
+LINES: {json.dumps({a:dict(ur=x['ur'],ro=x['ro'],tag=x['tag'],proof=x['quote']) for a,x in L.items()},ensure_ascii=False)}''',0))
+        good={}
+        for v in V.get('lines') or []:
+            if not isinstance(v,dict) or v.get('id') not in L: continue
+            if v.get('ok') is True and float(v.get('score') or 0)>=6: good[v['id']]=float(v['score'])
+            else: print('  rejected:',L[v['id']]['ro'],'|',v.get('score'),v.get('problem'))
+        H_=sorted((a for a in good if a[0]=='h'),key=lambda a:-good[a]); F=[]; seen=set()
+        for a in sorted((a for a in good if a[0]=='f'),key=lambda a:-good[a]):
+            x=L[a]
+            if H_ and L[H_[0]]['quote'][:40]==x['quote'][:40]: continue
+            if x['shot'] in seen:
+                if 'end' in seen or 'end' not in k['shots']: continue
+                x['shot']='end'
+            seen.add(x['shot']); F.append(x)
+        F=F[:4]
+        if not H_ or len(F)<3: print(tr,s,'too few checked lines',good); continue
+        hk=L[H_[0]]; T=str(E.get('title') or ''); T=T if H_[0]=='h1' and re.fullmatch(r"[A-Za-z0-9',.!?%\s-]{12,75}",T) else hk['ro'][:90]
+        E=dict(title=T,caption=hk['ro']+' '+F[0]['ro'],hook=hk,facts=F,end=dict(zip(('ur','ro'),ENDS[len(out)%len(ENDS)])),key=E.get('key') if isinstance(E.get('key'),list) else [])
         n=1+max([int(o['id'][1:4]) for o in out] or [0]); B=k['base']; c=lambda x:{'ur':' '.join(x['ur'].split()),'ro':' '.join(x['ro'].split())}
         sc=[dict(id='hook',src=B+':hook',tag='',**c(E['hook']))]+[dict(id=x['shot'],src=B+':'+x['shot'],tag=x.get('tag',''),**c(x)) for x in E['facts']]+[dict(id='ayat',src=B+':ayat',**k['ayat']),dict(id='end',src=B+':end',tag='',**c(E['end']))]
         if any(x['shot']=='end' for x in E['facts']): sc[-1].update(src=B+':hook',id='end')
