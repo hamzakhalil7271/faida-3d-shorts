@@ -16,10 +16,14 @@ jobs:
         with: {python-version: '3.13'}
       - name: Write
         env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', COUNT: '${{ inputs.count }}'}
+        timeout-minutes: 33
         run: python writer.py "$COUNT"
       - name: Validate
+        if: ${{ !cancelled() }}
+        id: v
         run: python validate.py
-      - name: Save
+      - name: Save            # also when the writer stopped early, so finished episodes are kept
+        if: ${{ !cancelled() && steps.v.outcome == 'success' }}
         run: |
           git config user.name facts-bot; git config user.email facts-bot@users.noreply.github.com
           git add backlog; git diff --cached --quiet || { git commit -qm "New episodes"; for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done; exit 1; }

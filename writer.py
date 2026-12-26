@@ -19,7 +19,13 @@ def ask(prompt,temp=.7):
             try:
                 j=http(API+m+':generateContent',dict(contents=[dict(role='user',parts=[dict(text=prompt)])],generationConfig=dict(temperature=temp,responseMimeType='application/json')),{'x-goog-api-key':KEY})
                 t=''.join(p.get('text','') for p in j['candidates'][0]['content']['parts'] if not p.get('thought')); return json.loads(re.sub(r'^```(json)?|```$','',t.strip()))
-            except Exception as e: last=f'{m} {type(e).__name__} {getattr(e,"code","")}'; print('model retry',last); time.sleep(6)
+            except Exception as e:
+                c=getattr(e,'code',None); b=e.read().decode('utf-8','replace') if c else ''; q=sorted(set(re.findall(r'"quotaId":\s*"([^"]+)"',b)))
+                last=f'{m} {type(e).__name__} {c or ""} {" ".join(q)}'; print('model retry',last)
+                if m in MODELS: MODELS.remove(m)          # gone (404) or out of quota for today: drop it; busy or slow: try it last
+                if c!=404 and not any('PerDay' in x for x in q): MODELS.append(m)
+                time.sleep(6)
+        if not MODELS: break
         time.sleep(45)
     raise SystemExit('Gemini not answering: '+str(last))
 def wiki(t):
@@ -44,6 +50,7 @@ Every scene can only show these objects: {', '.join(sorted(OBJ))}.
 Give 8 new ideas that would make anyone stop scrolling. JSON list of {{"idea":"...","wikipedia":["exact English Wikipedia article title", "second title"]}}.''',1.0)
     for it in ideas:
         if made>=want: break
+        print('IDEA',it.get('idea') if isinstance(it,dict) else it)
         try:
             src=[w for w in (wiki(t) for t in it['wikipedia'][:3]) if w]
             if len(src)<2: print('skip, sources missing:',it['idea']); continue
