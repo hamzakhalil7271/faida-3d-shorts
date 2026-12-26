@@ -1,0 +1,43 @@
+{
+ "title": "Oont ke kohaan mein paani nahi hota!",
+ "caption": "Oont ka kohaan paani se nahi, charbi se bhara hota hai, aur ye ret ke toofan mein apni naak poori band kar leta hai!",
+ "hook": {
+  "ur": "ریگستان کا یہ جہاز، اپنے کوہان میں پانی نہیں رکھتا!",
+  "ro": "Registan ka ye jahaaz, apne kohaan mein paani nahi rakhta!"
+ },
+ "facts": [
+  {
+   "ur": "اس میں چربی ہوتی ہے، جو بھوک اور پیاس میں طاقت بن جاتی ہے۔",
+   "ro": "Is mein charbi hoti hai, jo bhook aur pyaas mein taaqat ban jaati hai.",
+   "shot": "fat",
+   "tag": "CHARBI, PAANI NAHI"
+  },
+  {
+   "ur": "ریت کا طوفان آئے، تو یہ اپنی ناک پوری بند کر لیتا ہے۔",
+   "ro": "Ret ka toofan aaye, to ye apni naak poori band kar leta hai.",
+   "shot": "nose",
+   "tag": "NAAK BAND"
+  },
+  {
+   "ur": "یہ اپنے وزن کا تیس فیصد تک پانی کھو کر بھی، زندہ رہ سکتا ہے۔",
+   "ro": "Ye apne wazan ka tees feesad tak paani kho kar bhi, zinda reh sakta hai.",
+   "shot": "walk",
+   "tag": "30% PAANI"
+  }
+ ],
+ "end": {
+  "ur": "سوچیں، ریگستان کے لیے اتنا مکمل جانور، کس نے بنایا؟",
+  "ro": "Sochein, registan ke liye itna mukammal janwar, kis ne banaya?"
+ },
+ "key": [
+  "kohaan",
+  "paani",
+  "charbi",
+  "taaqat",
+  "naak",
+  "band",
+  "palkein",
+  "tees",
+  "feesad"
+ ]
+}
