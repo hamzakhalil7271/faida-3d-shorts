@@ -1,5 +1,7 @@
 name: Write new episodes
 on:
+  schedule:            # one try a day, after the free Gemini quota resets
+    - cron: '30 8 * * *'
   workflow_dispatch:
     inputs:
       count: {description: 'How many new episodes', required: false, default: '2'}
@@ -15,9 +17,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.13'}
       - name: Write
-        env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', COUNT: '${{ inputs.count }}'}
+        env: {GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', COUNT: '${{ inputs.count }}', EVENT: '${{ github.event_name }}'}
         timeout-minutes: 33
-        run: python writer.py "$COUNT"
+        run: |
+          if [ "$EVENT" = schedule ]; then
+            left=$(( $(ls backlog/*.json | wc -l) - $(ls ready/*.json | wc -l) )); echo "unrendered episodes: $left"
+            [ "$left" -ge 30 ] || timeout 30m python writer.py 1 || echo "::warning::no new episode today"
+          else python writer.py "$COUNT"; fi
       - name: Validate
         if: ${{ !cancelled() }}
         id: v

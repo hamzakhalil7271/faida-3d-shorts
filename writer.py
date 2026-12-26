@@ -9,7 +9,7 @@ def http(u,body=None,h={}):
 def models():
     M=[m['name'] for m in http(API+'models?pageSize=200',h={'x-goog-api-key':KEY})['models'] if 'generateContent' in m.get('supportedGenerationMethods',[])]
     v=lambda n:[float(x) for x in re.findall(r'gemini-(\d+(?:\.\d+)?)',n)]; f=[m for m in M if re.fullmatch(r'models/gemini-[\d.]+-flash(-lite)?',m)]
-    return sorted(f,key=lambda n:('lite' in n,-v(n)[0]))[:5]
+    f.sort(key=lambda n:-v(n)[0]); return [m for m in f if 'lite' not in m][:5]+[m for m in f if 'lite' in m][:2]
 MODELS=[]
 def ask(prompt,temp=.7):
     global MODELS
@@ -43,11 +43,11 @@ obj words, nothing else exists: '''+', '.join(sorted(OBJ))
 def main():
     want=int(sys.argv[1]) if len(sys.argv)>1 else 1
     if not KEY: print('no GEMINI_API_KEY, writer skipped'); return
-    old=[json.load(open(f,encoding='utf-8')) for f in sorted(glob.glob('backlog/*.json'))]; used=[o['title'] for o in old]; ex=json.dumps({k:v for k,v in old[1].items() if k!='id'},ensure_ascii=False); made=0
+    old=[json.load(open(f,encoding='utf-8')) for f in sorted(glob.glob('backlog/*.json'))]; used=[o['title']+' ['+o['id'][3:]+']' for o in old]; ex=json.dumps({k:v for k,v in old[1].items() if k!='id'},ensure_ascii=False); made=0
     ideas=ask(f'''You plan viral Urdu 3D fact shorts (what if / how big / how far / record facts about space, Earth, oceans, animals, buildings, physics). Never: religion, politics, war, crime, living people, medicine, money advice.
-Already made, do not repeat or resemble: {json.dumps(used)}
+Already made. Never use the same main subject and question again (an idea about blue whale weight is a repeat of 'blue-whale'): {json.dumps(used)}
 Every scene can only show these objects: {', '.join(sorted(OBJ))}.
-Give 8 new ideas that would make anyone stop scrolling. JSON list of {{"idea":"...","wikipedia":["exact English Wikipedia article title", "second title"]}}.''',1.0)
+Give 8 new ideas that would make anyone stop scrolling. Choose ideas whose facts and numbers are written in the Wikipedia articles you name. JSON list of {{"idea":"...","wikipedia":["exact English Wikipedia article title", "second title"]}}.''',1.0)
     for it in ideas:
         if made>=want: break
         print('IDEA',it.get('idea') if isinstance(it,dict) else it)
@@ -58,6 +58,7 @@ Give 8 new ideas that would make anyone stop scrolling. JSON list of {{"idea":".
             for tr in range(3):
                 E=ask(f'''Write one Urdu short video episode about: {it['idea']}
 Use ONLY facts stated in the SOURCE TEXT below, or simple arithmetic on them. Simple spoken Pakistani Urdu, short exciting sentences, Urdu script, every number spelled out in Urdu words, no English letters in "text". First scene is a hook question or shock (max 16 words). 5-6 scenes, 60-110 words in total. Last scene ends with a surprise. The picture of each scene must match its sentence.
+Before writing, pick 4-5 sentences with numbers from the SOURCE TEXT and build one scene on each; a checker will demand the exact source sentence for every scene, so add nothing from memory. Keep exact values (99.9 is not 99). In space scenes approach, recede, collide and orbit always need "second". Counter numbers and units must be the ones spoken in that scene.
 {GUIDE}
 Fields: title (Roman Urdu, 10-88 characters, with 1-2 emoji), caption (2 lines of Urdu, the second one a question to viewers), hashtags (one string, 4-5 tags), key (list of important Urdu words that occur in the text), scenes.
 Example of a perfect episode: {ex}
