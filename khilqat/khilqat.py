@@ -1,22 +1,29 @@
 """khilqat.py : writes ONE new Khilqat 3D script into khilqat/out/ when the stock of hamzakhalil7271/khilqat-3d-shorts is low.
 Facts only from Wikipedia text that is downloaded first and quoted by a second pass. The Quran part is never written by AI: it is copied from kits.json."""
-import glob,json,os,random,re,sys,urllib.parse
+import glob,json,os,random,re,sys,unicodedata,urllib.parse
 R=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(R,'..'))
 from writer import ask,http,wiki,norm,KEY
 K=json.load(open(R+'/kits.json',encoding='utf-8')); REPO='https://api.github.com/repos/hamzakhalil7271/khilqat-3d-shorts/contents/'; H={'Authorization':'Bearer '+os.environ['GH_TOKEN']} if os.environ.get('GH_TOKEN') else {}
 UR=re.compile(r'^[\u0600-\u06FF\s،۔؟!\u200c]+$'); RO=re.compile(r"^[A-Za-z',.!?\s-]+$")
 ENDS=[('سوچیں، اتنی مکمل تخلیق، کس نے بنائی؟','Sochein, itni mukammal takhleeq, kis ne banayi?'),('سوچیں، یہ سارا کمال، خود بخود کیسے ہو سکتا ہے؟','Sochein, ye saara kamaal, khud bakhud kaise ho sakta hai?'),('سوچیں، اس باریک کاریگری کے پیچھے، کون ہے؟','Sochein, is bareek kaarigari ke peechhe, kaun hai?'),('سوچیں، کیا آپ نے پہلے کبھی، اس پر غور کیا تھا؟','Sochein, kya aap ne pehle kabhi, is par ghaur kiya tha?'),('سوچیں، یہ سب، کس کی قدرت ہے؟','Sochein, ye sab, kis ki qudrat hai?')]
+MARK=str.maketrans({',':'،','.':'۔','?':'؟',';':'،','-':'\u200c','‘':None,'’':None,"'":None,'"':None,'“':None,'”':None})
+def clean(a,b):
+    """same letters, only punctuation and invisible characters made uniform"""
+    a=''.join(c for c in unicodedata.normalize('NFKC',a) if c=='\u200c' or unicodedata.category(c)!='Cf').translate(MARK)
+    b=''.join(c for c in unicodedata.normalize('NFKD',b.replace('’',"'").replace('‘',"'").replace('۔','.').replace('،',',').replace('؟','?')) if unicodedata.category(c) not in('Cf','Mn'))
+    return a.strip('\u200c'),b
 def line(x):
     """word pairs [["یہ","ye"],...] -> ur, ro with the same number of words; returns None when unusable"""
     u,r=[],[]
     for p in x.get('words') or []:
         if isinstance(p,dict): p=[p.get('ur'),p.get('ro')]
-        a,b=(' '.join(str(q).split()) for q in p[:2])
+        if not isinstance(p,list) or len(p)!=2: return print('  bad word pair:',p)
+        a,b=clean(*(' '.join(str(q or '').split()) for q in p))
         if not a or not b or b in ',.!?': continue
         if len(a.split())!=len(b.split()): a=a.replace(' ','\u200c'); b=b.replace(' ','-')
         u.append(a); r.append(b)
     u,r=' '.join(u),' '.join(r); r=r[:1].upper()+r[1:]
-    if not UR.match(u) or re.search(r'[\u0660-\u0669\u06F0-\u06F9]',u) or not RO.match(r): return print('  bad letters:',r)
+    if not UR.match(u) or re.search(r'[\u0660-\u0669\u06F0-\u06F9]',u) or not RO.match(r): return print('  bad letters:',r,'|',ascii(''.join(sorted({c for c in u if not UR.match(c)}|{c for c in r if not RO.match(c)}))),'|',u)
     if not 5<=len(r.split())<=22: return print('  bad length:',r)
     if re.search(r'\b(allah|quran|khuda|rab|islam|surah|hadees|nabi)\b',r.lower()): return print('  religion:',r)
     return dict(ur=u,ro=r)
