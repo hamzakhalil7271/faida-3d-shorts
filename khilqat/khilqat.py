@@ -5,7 +5,17 @@ R=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(R,'
 from writer import ask,http,wiki,norm,KEY
 K=json.load(open(R+'/kits.json',encoding='utf-8')); REPO='https://api.github.com/repos/hamzakhalil7271/khilqat-3d-shorts/contents/'; H={'Authorization':'Bearer '+os.environ['GH_TOKEN']} if os.environ.get('GH_TOKEN') else {}
 UR=re.compile(r'^[\u0600-\u06FF\s،۔؟!\u200c]+$'); RO=re.compile(r"^[A-Za-z',.!?\s-]+$")
-ENDS=[('سوچیں، اتنی مکمل تخلیق، کس نے بنائی؟','Sochein, itni mukammal takhleeq, kis ne banayi?'),('سوچیں، یہ سارا کمال، خود بخود کیسے ہو سکتا ہے؟','Sochein, ye saara kamaal, khud bakhud kaise ho sakta hai?'),('سوچیں، اس باریک کاریگری کے پیچھے، کون ہے؟','Sochein, is bareek kaarigari ke peechhe, kaun hai?'),('سوچیں، کیا آپ نے پہلے کبھی، اس پر غور کیا تھا؟','Sochein, kya aap ne pehle kabhi, is par ghaur kiya tha?'),('سوچیں، یہ سب، کس کی قدرت ہے؟','Sochein, ye sab, kis ki qudrat hai?')]
+ENDS=[('سوچیں، اتنی مکمل تخلیق، کس نے بنائی؟','Sochein, itni mukammal takhleeq, kis ne banayi?'),('سوچیں، یہ سارا کمال، خود بخود کیسے ہو سکتا ہے؟','Sochein, ye saara kamaal, khud bakhud kaise ho sakta hai?'),('سوچیں، اس باریک کاریگری کے پیچھے، کون ہے؟','Sochein, is bareek kaarigari ke peechhe, kaun hai?'),('سوچیں، کیا آپ نے پہلے کبھی، اس پر غور کیا تھا؟','Sochein, kya aap ne pehle kabhi, is par ghaur kiya tha?'),('سوچیں، یہ سب، کس کی قدرت ہے؟','Sochein, ye sab, kis ki qudrat hai?'),
+('سوچیں، یہ حکمت، کہاں سے آئی؟','Sochein, ye hikmat, kahan se aayi?'),
+('سوچیں، اتنا باریک نظام، کون چلا رہا ہے؟','Sochein, itna bareek nizaam, kaun chala raha hai?'),
+('سوچیں، ایسی اور کتنی نشانیاں، ہمارے ارد گرد ہیں؟','Sochein, aisi aur kitni nishaaniyan, hamare ird gird hain?'),
+('سوچیں، یہ جان کر، آپ کے دل میں کیا آیا؟','Sochein, ye jaan kar, aap ke dil mein kya aaya?'),
+('سوچیں، اس کا ہر حصہ، کتنے حساب سے بنا ہے؟','Sochein, is ka har hissa, kitne hisaab se bana hai?'),
+('سوچیں، کیا کوئی انسان، ایسی چیز بنا سکتا ہے؟','Sochein, kya koi insaan, aisi cheez bana sakta hai?'),
+('سوچیں، ہم روز، کتنے معجزے دیکھ کر گزر جاتے ہیں؟','Sochein, hum roz, kitne mojze dekh kar guzar jaate hain?'),
+('سوچیں، جس نے یہ بنایا، وہ کتنا عظیم ہے؟','Sochein, jis ne ye banaya, wo kitna azeem hai?'),
+('سوچیں، یہ بات، آپ کس کو بتائیں گے؟','Sochein, ye baat, aap kis ko batayein ge?'),
+('سوچیں، اتنی خوبصورت ترتیب، کس نے رکھی؟','Sochein, itni khoobsurat tarteeb, kis ne rakhi?')]
 MARK=str.maketrans({',':'،','.':'۔','?':'؟',';':'،','-':'\u200c','‘':None,'’':None,"'":None,'"':None,'“':None,'”':None})
 def clean(a,b):
     """same letters, only punctuation and invisible characters made uniform"""
@@ -43,9 +53,10 @@ def main():
     ls=lambda p:[x['name'] for x in http(REPO+p,h=H)]
     top=set(ls('topics')); ready={x[:-5] for x in ls('ready') if x.endswith('.json')}; out=[json.load(open(f,encoding='utf-8')) for f in sorted(glob.glob(R+'/out/*.json'))]; ids={o['id'] for o in out}
     left=len((top|ids)-ready); print('stock',left)
-    if left>=int(os.environ.get('TARGET','20')): print('enough stock'); return
+    auto=[i for i in top|ids if i not in ready and i[0]=='a']; print('automatic reserve',len(auto))
+    if len(auto)>=int(os.environ.get('TARGET','6')): print('enough stock'); return
     if not KEY: sys.exit('no GEMINI_API_KEY')
-    cnt={s:sum(o['subject']==s for o in out) for s in K}; last=[o['subject'] for o in out[-6:]]; order=sorted((s for s in K if s not in last),key=lambda s:(cnt[s],random.random()))
+    cnt={s:sum(o['subject']==s for o in out) for s in K}; last=[o['subject'] for o in out[-12:]]; order=sorted((s for s in K if s not in last),key=lambda s:(cnt[s],random.random()))
     ok=False
     for s in order[:3]:
         try: ok=bool(write(s,out))
