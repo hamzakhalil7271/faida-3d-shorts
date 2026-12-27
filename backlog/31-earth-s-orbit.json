@@ -1,0 +1,98 @@
+{
+ "title": "Zameen Khala Mein Kitni Tez Ghoomti Hai? 🚀💨",
+ "caption": [
+  "زمین خلا میں سورج کے گرد 107,208 کلومیٹر فی گھنٹہ کی حیران کن رفتار سے گھوم رہی ہے۔",
+  "کیا آپ کو اتنی تیز رفتاری کا اندازہ تھا؟"
+ ],
+ "hashtags": "#earth #spacefacts #urdufacts #science #orbit",
+ "key": [
+  "زمین",
+  "سورج",
+  "چاند",
+  "رفتار",
+  "ایک",
+  "لاکھ",
+  "سات",
+  "ہزار",
+  "دو",
+  "سو",
+  "آٹھ",
+  "چار",
+  "منٹ",
+  "گھنٹے",
+  "ملین"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Earth%27s_orbit",
+  "https://en.wikipedia.org/wiki/Earth"
+ ],
+ "scenes": [
+  {
+   "text": "کیا آپ جانتے ہیں کہ زمین خلا میں سورج کے گرد کتنی تیز گھومتی ہے؟",
+   "type": "space",
+   "main": "earth",
+   "action": "orbit",
+   "second": "sun"
+  },
+  {
+   "text": "زمین کی اوسط گردشی رفتار ایک لاکھ سات ہزار دو سو آٹھ کلومیٹر فی گھنٹہ ہے!",
+   "type": "space",
+   "main": "earth",
+   "action": "fast",
+   "counter": {
+    "from": 0,
+    "to": 107208,
+    "unit": "km/h"
+   }
+  },
+  {
+   "text": "یہ شاندار رفتار سات منٹ میں زمین کا اپنا پورا قطر طے کر سکتی ہے۔",
+   "type": "space",
+   "main": "earth",
+   "action": "spin",
+   "counter": {
+    "from": 0,
+    "to": 7,
+    "unit": "min"
+   }
+  },
+  {
+   "text": "اور یہی رفتار چار گھنٹے میں چاند تک کا پورا فاصلہ طے کر سکتی ہے!",
+   "type": "space",
+   "main": "earth",
+   "action": "approach",
+   "second": "moon",
+   "counter": {
+    "from": 0,
+    "to": 4,
+    "unit": "h"
+   }
+  },
+  {
+   "text": "ایک سال میں زمین نو سو چالیس ملین کلومیٹر کا لمبا سفر طے کرتی ہے!",
+   "type": "space",
+   "main": "earth",
+   "action": "orbit",
+   "second": "sun",
+   "counter": {
+    "from": 0,
+    "to": 940,
+    "unit": "M km"
+   }
+  },
+  {
+   "text": "حیرت انگیز بات یہ ہے کہ ہم سورج سے آٹھ نوری منٹ کے فاصلے پر ہیں!",
+   "type": "space",
+   "main": "earth",
+   "action": "recede",
+   "second": "sun",
+   "counter": {
+    "from": 0,
+    "to": 8,
+    "unit": "min"
+   }
+  }
+ ],
+ "id": "31-earth-s-orbit",
+ "written_by": "gemini"
+}
