@@ -1,0 +1,80 @@
+{
+ "title": "Garmiyon mein Eiffel Tower ke sath kya hota hai? ☀️🗼",
+ "caption": [
+  "شدید گرمی اور حرارت کی وجہ سے ایفل ٹاور کا لوہا پھیلنے لگتا ہے۔",
+  "کیا آپ کو معلوم تھا کہ دھاتیں گرمی میں لمبی ہو جاتی ہیں؟"
+ ],
+ "hashtags": "#eiffel_tower #sciencefacts #urdufacts #pakistan #physics",
+ "key": [
+  "ایفل ٹاور",
+  "گرمیوں",
+  "تین سو تیس",
+  "مالیکیول",
+  "پھیلنے",
+  "حرارت",
+  "سردیوں"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Eiffel_Tower",
+  "https://en.wikipedia.org/wiki/Thermal_expansion"
+ ],
+ "scenes": [
+  {
+   "text": "گرمیوں میں ایفل ٹاور کے ساتھ کیا ہوتا ہے؟",
+   "type": "hero",
+   "obj": "eiffel_tower",
+   "env": "day",
+   "motion": "grow",
+   "count": 1,
+   "label": "Eiffel Tower"
+  },
+  {
+   "text": "تین سو تیس میٹر اونچا یہ شاہکار لوہے سے بنا ہوا ہے۔",
+   "type": "hero",
+   "obj": "eiffel_tower",
+   "env": "day",
+   "motion": "turn",
+   "count": 1,
+   "label": "330 m"
+  },
+  {
+   "text": "جب سورج شدید گرمی برساتا ہے تو لوہے کے مالیکیول پھیلنے لگتے ہیں۔",
+   "type": "city",
+   "effect": "heat",
+   "counter": {
+    "from": 25,
+    "to": 40,
+    "unit": "C"
+   }
+  },
+  {
+   "text": "حرارت کی وجہ سے یہ عظیم ڈھانچہ اور بھی اونچا ہو جاتا ہے!",
+   "type": "hero",
+   "obj": "eiffel_tower",
+   "env": "sunset",
+   "motion": "grow",
+   "count": 1,
+   "label": "Summer"
+  },
+  {
+   "text": "اس میں اٹھارہ ہزار اڑتیس لوہے کے ٹکڑے اور پچیس لاکھ کیل لگے ہیں۔",
+   "type": "hero",
+   "obj": "eiffel_tower",
+   "env": "day",
+   "motion": "turn",
+   "count": 1,
+   "label": "18038 parts"
+  },
+  {
+   "text": "لیکن حیرت انگیز بات یہ ہے کہ سردیوں میں یہ دوبارہ چھوٹا ہو جاتا ہے!",
+   "type": "hero",
+   "obj": "eiffel_tower",
+   "env": "snow",
+   "motion": "shrink",
+   "count": 1,
+   "label": "Winter"
+  }
+ ],
+ "id": "32-eiffel-tower",
+ "written_by": "gemini"
+}
