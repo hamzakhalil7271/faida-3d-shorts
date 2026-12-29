@@ -1,0 +1,82 @@
+{
+ "title": "Saturn ke chhalley makaan se bhi patlay hain? 🪐🏠",
+ "caption": [
+  "زحل کے چھلے ایک لاکھ بیس ہزار کلومیٹر چوڑے ہیں لیکن ان کی اوسط موٹائی صرف بیس میٹر ہے۔",
+  "کیا آپ کو معلوم تھا کہ خلا کی اتنی بڑی چیز اتنی پتلی ہو سکتی ہے؟"
+ ],
+ "hashtags": "#saturn #spacefacts #urdufacts #solarsystem #science",
+ "key": [
+  "مکان",
+  "زحل",
+  "چھلے",
+  "موٹا",
+  "ایک",
+  "لاکھ",
+  "بیس",
+  "ہزار",
+  "میٹر",
+  "برف",
+  "پندرہ",
+  "سال",
+  "غائب"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Rings_of_Saturn",
+  "https://en.wikipedia.org/wiki/Saturn"
+ ],
+ "scenes": [
+  {
+   "text": "کیا آپ کا دو منزلہ مکان زحل کے دیو ہیکل چھلوں سے بھی زیادہ موٹا ہے؟",
+   "type": "hero",
+   "obj": "house",
+   "env": "night",
+   "motion": "turn",
+   "label": "10 m"
+  },
+  {
+   "text": "زحل کے چھلے ایک لاکھ بیس ہزار کلومیٹر تک پھیلے ہوئے ہیں۔",
+   "type": "space",
+   "main": "saturn",
+   "action": "spin",
+   "counter": {
+    "from": 0,
+    "to": 120700,
+    "unit": "km"
+   }
+  },
+  {
+   "text": "مگر ان کی اوسط موٹائی صرف بیس میٹر ہے!",
+   "type": "compare",
+   "items": [
+    {
+     "obj": "bus",
+     "label": "12 m",
+     "size_m": 12
+    },
+    {
+     "obj": "house",
+     "label": "20 m",
+     "size_m": 20
+    }
+   ],
+   "env": "day"
+  },
+  {
+   "text": "یہ اربوں چمکتے ہوئے چھلے دراصل پانی کی جمی ہوئی برف ہیں۔",
+   "type": "hero",
+   "obj": "ice_cube",
+   "env": "snow",
+   "motion": "drop",
+   "label": "ice"
+  },
+  {
+   "text": "اور حیرت کی بات یہ ہے کہ اتنے پتلے ہونے کی وجہ سے، ہر پندرہ سال بعد یہ زمین سے بالکل غائب ہو جاتے ہیں!",
+   "type": "space",
+   "main": "saturn",
+   "action": "stop",
+   "label": "0 m"
+  }
+ ],
+ "id": "33-rings-of-saturn",
+ "written_by": "gemini"
+}
