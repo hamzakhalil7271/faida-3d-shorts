@@ -1,0 +1,83 @@
+{
+ "title": "Kya Jupiter ka toofan Zameen ko nigal sakta hai? 🌀🪐",
+ "caption": [
+  "مشتری کا عظیم سرخ طوفان اتنا بڑا ہے کہ اس میں پوری زمین سما سکتی ہے۔",
+  "کیا آپ جانتے ہیں کہ یہ طوفان آہستہ آہستہ غائب ہو رہا ہے؟"
+ ],
+ "hashtags": "#jupiter #spacefacts #science #urdufacts #astronomy",
+ "key": [
+  "مشتری",
+  "طوفان",
+  "زمین",
+  "سائز",
+  "گہرائی",
+  "رفتار"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Great_Red_Spot",
+  "https://en.wikipedia.org/wiki/Jupiter"
+ ],
+ "scenes": [
+  {
+   "text": "کیا مشتری کا عظیم سرخ طوفان پوری زمین کو نگل سکتا ہے؟",
+   "type": "space",
+   "main": "jupiter",
+   "action": "approach",
+   "second": "earth",
+   "label": "Great Red Spot"
+  },
+  {
+   "text": "ایک صدی پہلے اس طوفان کا سائز چالیس ہزار کلومیٹر تھا، جو زمین سے تین گنا بڑا تھا!",
+   "type": "compare",
+   "items": [
+    {
+     "obj": "earth",
+     "label": "Zameen",
+     "size_m": 12742000
+    },
+    {
+     "obj": "jupiter",
+     "label": "Storm",
+     "size_m": 40000000
+    }
+   ],
+   "env": "space"
+  },
+  {
+   "text": "اس طوفان میں ہواؤں کی رفتار چار سو چھیانوے کلومیٹر فی گھنٹہ تک پہنچتی ہے۔",
+   "type": "space",
+   "main": "jupiter",
+   "action": "fast",
+   "label": "496 km/h",
+   "counter": {
+    "from": 0,
+    "to": 496,
+    "unit": "km/h"
+   }
+  },
+  {
+   "text": "جونو مشن کے مطابق اس طوفان کی گہرائی تین سو سے پانچ سو کلومیٹر تک ہے۔",
+   "type": "core",
+   "obj": "jupiter",
+   "counter": {
+    "from": 300,
+    "to": 500,
+    "unit": "km"
+   }
+  },
+  {
+   "text": "مگر حیرت انگیز بات یہ ہے کہ یہ طوفان ہر سال نو سو تیس کلومیٹر سکڑ رہا ہے!",
+   "type": "space",
+   "main": "jupiter",
+   "action": "shrink",
+   "label": "930 km/year",
+   "counter": {
+    "from": 0,
+    "to": 930,
+    "unit": "km"
+   }
+  }
+ ],
+ "id": "34-great-red-spot",
+ "written_by": "gemini"
+}
