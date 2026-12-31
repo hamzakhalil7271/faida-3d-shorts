@@ -1,0 +1,80 @@
+{
+ "title": "Megalodon Shark car se bhi bari thi? 🦈🚗",
+ "caption": [
+  "میگالوڈون شارک تاریخ کا سب سے بڑا اور طاقتور سمندری شکاری تھا۔",
+  "کیا آپ کو لگتا ہے کہ سمندر کی گہرائیوں میں اب بھی ایسا کوئی راز چھپا ہو سکتا ہے؟"
+ ],
+ "hashtags": "#megalodon #shark #urdufacts #oceancreatures #science",
+ "key": [
+  "میگالوڈون",
+  "شارک",
+  "سر",
+  "کار",
+  "لمبائی",
+  "طاقت",
+  "خوراک",
+  "سمندر",
+  "برفانی"
+ ],
+ "scenes": [
+  {
+   "text": "میگالوڈون شارک کا سر چار اعشاریہ چھ پانچ میٹر لمبا تھا، یعنی پوری کار جتنا!",
+   "type": "compare",
+   "items": [
+    {
+     "obj": "car",
+     "label": "4.5 m",
+     "size_m": 4.5
+    },
+    {
+     "obj": "shark",
+     "label": "16 m",
+     "size_m": 16
+    }
+   ],
+   "env": "day"
+  },
+  {
+   "text": "سائنسدانوں کے مطابق اس کی زیادہ سے زیادہ لمبائی چوبیس اعشاریہ تین میٹر تک ہو سکتی تھی۔",
+   "type": "hero",
+   "obj": "shark",
+   "env": "day",
+   "motion": "grow",
+   "label": "24.3 m"
+  },
+  {
+   "text": "اس کے جبڑوں کی کاٹنے کی طاقت ایک لاکھ بیاسی ہزار دو سو نیوٹن تھی!",
+   "type": "hero",
+   "obj": "shark",
+   "env": "night",
+   "motion": "shake",
+   "label": "182200 N"
+  },
+  {
+   "text": "یہ دیو ہیکل شارک روزانہ اٹھانوے ہزار ایک سو پچھتر کلو کیلوریز خوراک مانگتی تھی۔",
+   "type": "hero",
+   "obj": "shark",
+   "env": "day",
+   "motion": "turn",
+   "counter": {
+    "from": 0,
+    "to": 98175,
+    "unit": "kcal"
+   }
+  },
+  {
+   "text": "مگر حیرت کی بات یہ ہے کہ سمندر ٹھنڈا ہونے اور برفانی دور آنے سے یہ خوفناک درندہ ختم ہو گیا!",
+   "type": "hero",
+   "obj": "shark",
+   "env": "snow",
+   "motion": "shrink",
+   "label": "extinct"
+  }
+ ],
+ "id": "35-megalodon",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Megalodon",
+  "https://en.wikipedia.org/wiki/Shark"
+ ],
+ "written_by": "gemini"
+}
