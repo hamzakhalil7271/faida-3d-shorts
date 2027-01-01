@@ -1,0 +1,55 @@
+{
+ "title": "Agar 5 second ke liye Zameen ki oxygen ghayab ho jaye to? ⏱️💨",
+ "caption": [
+  "زمین پر آکسیجن صرف سانس لینے کے لیے نہیں بلکہ سمندروں اور زمین کی ساخت کا اہم ترین حصہ ہے۔",
+  "اگر آکسیجن پانچ سیکنڈ کے لیے ختم ہو جائے تو آپ کیا کریں گے؟"
+ ],
+ "hashtags": "#oxygen #earthfacts #urdufacts #science #space",
+ "key": [
+  "پانچ",
+  "سیکنڈ",
+  "زمین",
+  "آکسیجن",
+  "فضا",
+  "اوزون",
+  "سورج",
+  "سمندر"
+ ],
+ "scenes": [
+  {
+   "text": "پانچ سیکنڈ میں زمین کی بیس اعشاریہ نو پانچ فیصد ہوا غائب ہو جائے گی!",
+   "type": "city",
+   "effect": "wind"
+  },
+  {
+   "text": "فضا کی نوے فیصد اوزون ختم ہوتے ہی، سورج کی خطرناک شعاعیں سیدھی نیچے آئیں گی۔",
+   "type": "hero",
+   "obj": "person",
+   "env": "day",
+   "motion": "shake",
+   "count": 1
+  },
+  {
+   "text": "زمین کی سطح کا انچاس اعشاریہ دو فیصد حصہ آکسیجن ہے، جو فوراً بکھر جائے گی۔",
+   "type": "city",
+   "effect": "quake"
+  },
+  {
+   "text": "سمندر کے پانی کا اٹھاسی اعشاریہ آٹھ فیصد وزن آکسیجن ہے، یعنی سارا پانی پل بھر میں ختم ہو جائے گا!",
+   "type": "ocean",
+   "obj": "ship",
+   "action": "drop"
+  },
+  {
+   "text": "اور سب سے بڑی حیرت یہ ہے کہ سورج کے وزن کا صفر اعشاریہ نو فیصد حصہ بھی آکسیجن ہے!",
+   "type": "zoomout",
+   "obj": "sun"
+  }
+ ],
+ "id": "36-atmosphere-of-earth",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+  "https://en.wikipedia.org/wiki/Oxygen"
+ ],
+ "written_by": "gemini"
+}
