@@ -1,0 +1,77 @@
+{
+ "title": "Burj Khalifa Par Do Bar Sunset Kaise Dekhein? 🌇😲",
+ "caption": [
+  "برج خلیفہ کی اونچائی کی وجہ سے آپ ایک ہی دن میں دو مرتبہ غروبِ آفتاب دیکھ سکتے ہیں۔",
+  "کیا آپ اتنی تیز رفتار لفٹ میں سفر کرنا پسند کریں گے؟"
+ ],
+ "hashtags": "#burjkhalifa #dubai #sunsetfacts #scienceurdu #amazingfacts",
+ "key": [
+  "سورج",
+  "شام",
+  "ڈوبتے",
+  "چوبیس",
+  "برج خلیفہ",
+  "آٹھ سو اٹھائیس",
+  "دس",
+  "لفٹ",
+  "ایک سو پچاسویں",
+  "تین"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Burj_Khalifa",
+  "https://en.wikipedia.org/wiki/Sunset"
+ ],
+ "scenes": [
+  {
+   "text": "کیا آپ ایک ہی شام میں سورج کو دو بار ڈوبتے دیکھ سکتے ہیں؟",
+   "type": "hero",
+   "obj": "sun",
+   "env": "sunset",
+   "motion": "drop",
+   "label": "Sunset"
+  },
+  {
+   "text": "عام طور پر زمین پر سورج چوبیس گھنٹوں میں صرف ایک بار ڈوبتا ہے۔",
+   "type": "space",
+   "main": "earth",
+   "action": "spin",
+   "label": "24 hours"
+  },
+  {
+   "text": "مگر دبئی کا برج خلیفہ آٹھ سو اٹھائیس میٹر اونچا ہے!",
+   "type": "hero",
+   "obj": "burj_khalifa",
+   "env": "sunset",
+   "motion": "grow",
+   "label": "828 m",
+   "counter": {
+    "from": 0,
+    "to": 828,
+    "unit": "m"
+   }
+  },
+  {
+   "text": "نیچے غروب آفتاب دیکھ کر، دس میٹر فی سیکنڈ تیز رفتار لفٹ سے اوپر جائیں۔",
+   "type": "hero",
+   "obj": "person",
+   "env": "sunset",
+   "motion": "fly",
+   "label": "10 m/s",
+   "counter": {
+    "from": 0,
+    "to": 10,
+    "unit": "m/s"
+   }
+  },
+  {
+   "text": "ایک سو پچاسویں منزل پر سورج تین منٹ بعد دوبارہ ڈوبتا نظر آئے گا!",
+   "type": "hero",
+   "obj": "burj_khalifa",
+   "env": "night",
+   "motion": "turn",
+   "label": "Floor 150"
+  }
+ ],
+ "id": "37-burj-khalifa",
+ "written_by": "gemini"
+}
